@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     // Call Anthropic API with streaming for robustness
     const stream = await anthropic.messages.stream({
-      model: 'claude-opus-4-6',
+      model: 'claude-sonnet-4-5-20250929',
       max_tokens: 2048,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: userPrompt }],
