@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📨</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RelancePro — Tableau de bord</title>
+<style>
+  :root {
+    --ink: #10233b; --ink-soft: #46586f; --bg: #f4f7fb; --card: #ffffff;
+    --accent: #1459d6; --accent-dark: #0e46ab; --ok: #0e8a5f; --warn: #b7791f;
+    --danger: #c0392b; --line: #dde5ef;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .hidden { display: none !important; }
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ---------- Auth ---------- */
+  .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .auth-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 40px; width: 100%; max-width: 420px; }
+  .auth-card .logo { font-weight: 800; font-size: 24px; margin-bottom: 6px; }
+  .auth-card .logo span { color: var(--accent); }
+  .auth-card p.sub { color: var(--ink-soft); font-size: 15px; margin-bottom: 24px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 4px; color: var(--ink-soft); }
+  input, select { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; background: #fff; color: var(--ink); }
+  input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-block { width: 100%; margin-top: 20px; }
+  .switch-mode { text-align: center; margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
+  .error { background: #fdecea; color: var(--danger); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-top: 16px; }
+
+  /* ---------- App ---------- */
+  header { background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar { max-width: 1080px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar .logo { font-weight: 800; font-size: 19px; }
+  .topbar .logo span { color: var(--accent); }
+  .topbar .right { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--ink-soft); }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 24px 80px; }
+
+  .banner { border-radius: 10px; padding: 12px 18px; font-size: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .banner.trial { background: #fff8e6; border: 1px solid #f0dfae; color: #7a5b0f; }
+  .banner.expired { background: #fdecea; border: 1px solid #f2c4be; color: var(--danger); }
+  .banner.paid { background: #e9f7f1; border: 1px solid #bfe6d6; color: var(--ok); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .stat .label { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+  .stat .value { font-size: 26px; font-weight: 800; margin-top: 4px; }
+  .stat .value.warn { color: var(--warn); } .stat .value.ok { color: var(--ok); } .stat .value.danger { color: var(--danger); }
+
+  .section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  .section-head h2 { font-size: 18px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--ink-soft); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .badge.unpaid { background: #fff8e6; color: var(--warn); }
+  .badge.overdue { background: #fdecea; color: var(--danger); }
+  .badge.paid { background: #e9f7f1; color: var(--ok); }
+  .badge.paused { background: #eef1f5; color: var(--ink-soft); }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .muted { color: var(--ink-soft); font-size: 13px; }
+  .empty { text-align: center; color: var(--ink-soft); padding: 28px 0; font-size: 14px; }
+
+  /* ---------- Modal ---------- */
+  .modal-bg { position: fixed; inset: 0; background: rgba(16,35,59,.45); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50; }
+  .modal { background: #fff; border-radius: 14px; padding: 32px; width: 100%; max-width: 440px; }
+  .modal h3 { margin-bottom: 4px; }
+  .modal .row-btns { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 10px; font-size: 14px; z-index: 100; }
+</style>
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<div id="auth" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="logo">Relance<span>Pro</span></div>
+    <p class="sub" id="auth-sub">Connectez-vous à votre compte.</p>
+    <form id="auth-form">
+      <div id="signup-fields" class="hidden">
+        <label>Prénom</label><input id="f-first-name" placeholder="Marie">
+        <label>Société</label><input id="f-company" placeholder="Studio Dupont">
+      </div>
+      <label>Email</label><input id="f-email" type="email" required placeholder="vous@societe.fr">
+      <label>Mot de passe</label><input id="f-password" type="password" required minlength="8" placeholder="8 caractères minimum">
+      <div id="auth-error" class="error hidden"></div>
+      <button class="btn btn-primary btn-block" id="auth-submit" type="submit">Se connecter</button>
+    </form>
+    <div class="switch-mode">
+      <span id="switch-to-signup">Pas encore de compte ? <a href="#signup">Essai gratuit 7 jours</a></span>
+      <span id="switch-to-login" class="hidden">Déjà un compte ? <a href="#login">Se connecter</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+  <header>
+    <div class="topbar">
+      <div class="logo">Relance<span>Pro</span></div>
+      <div class="right">
+        <span id="user-label"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-billing">Abonnement</button>
+        <button class="btn btn-ghost btn-sm" id="btn-logout">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="plan-banner"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Encours total</div><div class="value" id="s-outstanding">—</div></div>
+      <div class="stat"><div class="label">En retard</div><div class="value danger" id="s-overdue">—</div><div class="muted" id="s-overdue-count"></div></div>
+      <div class="stat"><div class="label">Récupéré</div><div class="value ok" id="s-recovered">—</div></div>
+      <div class="stat"><div class="label">Relances envoyées</div><div class="value" id="s-reminders">—</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h2>Factures</h2>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" id="btn-add-client">+ Client</button>
+          <button class="btn btn-primary btn-sm" id="btn-add-invoice">+ Facture</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>N°</th><th>Client</th><th>Montant</th><th>Échéance</th><th>Statut</th><th>Relances</th><th></th></tr></thead>
+        <tbody id="invoice-rows"></tbody>
+      </table>
+      <div id="invoices-empty" class="empty hidden">Aucune facture. Ajoutez votre première facture en retard — la relance part automatiquement.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><h2>Journal d'activité</h2></div>
+      <table>
+        <thead><tr><th>Date</th><th>Type</th><th>Destinataire</th><th>Objet</th><th>Envoi</th></tr></thead>
+        <tbody id="activity-rows"></tbody>
+      </table>
+      <div id="activity-empty" class="empty hidden">Aucune relance envoyée pour le moment.</div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div id="modal-client" class="modal-bg hidden">
+  <div class="modal">
+    <h3>Nouveau client</h3>
+    <p class="muted">La personne qui reçoit les relances.</p>
+    <form id="form-client">
+      <label>Nom du contact *</label><input id="c-name" required placeholder="Jean Martin">
+      <label>Email *</label><input id="c-email" type="email" required placeholder="jean@client.fr">
+      <label>Société</label><input id="c-company" placeholder="Client SARL">
+      <div class="row-btns">
+        <button type="button" class="btn btn-ghost" data-close>Annuler</button>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-invoice" class="modal-bg hidden">
+  <div class="modal">
+    <h3>Nouvelle facture</h3>
+    <p class="muted">Si l'échéance est déjà dépassée, la séquence démarre dès le prochain passage (max 10 min).</p>
+    <form id="form-invoice">
+      <label>Client *</label><select id="i-client" required></select>
+      <label>Numéro de facture *</label><input id="i-number" required placeholder="F-2026-042">
+      <label>Montant TTC (€) *</label><input id="i-amount" type="number" step="0.01" min="0.01" required placeholder="1200.00">
+      <label>Date d'échéance *</label><input id="i-due" type="date" required>
+      <div class="row-btns">
+        <button type="button" class="btn btn-ghost" data-close>Annuler</button>
+        <button type="submit" class="btn btn-primary">Ajouter la facture</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const euros = (c) => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+const frDate = (d) => new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + 'Z').toLocaleDateString('fr-FR');
+let me = null, clients = [];
+
+async function api(path, opts = {}) {
+  const res = await fetch('/api' + path, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(data.error || 'Erreur'), { status: res.status });
+  return data;
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+/* ---------- Auth ---------- */
+let signupMode = location.hash === '#signup';
+
+function renderAuthMode() {
+  $('signup-fields').classList.toggle('hidden', !signupMode);
+  $('switch-to-signup').classList.toggle('hidden', signupMode);
+  $('switch-to-login').classList.toggle('hidden', !signupMode);
+  $('auth-submit').textContent = signupMode ? 'Créer mon compte — 7 jours gratuits' : 'Se connecter';
+  $('auth-sub').textContent = signupMode
+    ? 'Essai gratuit 7 jours, sans carte bancaire.'
+    : 'Connectez-vous à votre compte.';
+}
+window.addEventListener('hashchange', () => { signupMode = location.hash === '#signup'; renderAuthMode(); });
+
+$('auth-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('auth-error').classList.add('hidden');
+  try {
+    const body = { email: $('f-email').value, password: $('f-password').value };
+    if (signupMode) { body.first_name = $('f-first-name').value; body.company = $('f-company').value; }
+    const { user } = await api(signupMode ? '/register' : '/login', { method: 'POST', body });
+    me = user;
+    showApp();
+  } catch (err) {
+    $('auth-error').textContent = err.message;
+    $('auth-error').classList.remove('hidden');
+  }
+});
+
+/* ---------- App shell ---------- */
+function planBanner() {
+  const el = $('plan-banner');
+  if (me.plan === 'starter' || me.plan === 'pro') {
+    el.innerHTML = `<div class="banner paid"><span>Plan <strong>${me.plan === 'pro' ? 'Pro' : 'Starter'}</strong> actif — vos relances tournent en pilote automatique.</span></div>`;
+  } else if (me.active) {
+    const days = Math.max(0, Math.ceil((new Date(me.trial_ends_at) - Date.now()) / 86400000));
+    el.innerHTML = `<div class="banner trial"><span>Essai gratuit : <strong>${days} jour${days > 1 ? 's' : ''} restant${days > 1 ? 's' : ''}</strong>. Ensuite, les relances automatiques s'arrêtent.</span><button class="btn btn-primary btn-sm" onclick="checkout('starter')">Passer au plan Starter — 29 €/mois</button></div>`;
+  } else {
+    el.innerHTML = `<div class="banner expired"><span><strong>Essai terminé.</strong> Vos relances automatiques sont en pause — vos clients, eux, n'oublient pas de ne pas payer.</span><button class="btn btn-primary btn-sm" onclick="checkout('starter')">Réactiver — 29 €/mois</button></div>`;
+  }
+}
+
+async function checkout(plan) {
+  try {
+    const { url } = await api('/billing/checkout', { method: 'POST', body: { plan } });
+    location.href = url;
+  } catch (err) { toast(err.message); }
+}
+
+$('btn-billing').addEventListener('click', async () => {
+  try {
+    const { url } = await api('/billing/portal', { method: 'POST' });
+    location.href = url;
+  } catch { checkout('starter'); }
+});
+
+$('btn-logout').addEventListener('click', async () => {
+  await api('/logout', { method: 'POST' });
+  location.hash = ''; location.reload();
+});
+
+/* ---------- Data ---------- */
+async function refresh() {
+  const [stats, invoices, activity, clientList] = await Promise.all([
+    api('/dashboard'), api('/invoices'), api('/activity'), api('/clients'),
+  ]);
+  clients = clientList;
+
+  $('s-outstanding').textContent = euros(stats.outstanding_cents);
+  $('s-overdue').textContent = euros(stats.overdue_cents);
+  $('s-overdue-count').textContent = stats.overdue_count + ' facture(s)';
+  $('s-recovered').textContent = euros(stats.recovered_cents);
+  $('s-reminders').textContent = stats.reminders_sent;
+
+  const rows = $('invoice-rows');
+  rows.innerHTML = '';
+  $('invoices-empty').classList.toggle('hidden', invoices.length > 0);
+  for (const inv of invoices) {
+    const overdue = inv.status === 'unpaid' && inv.days_overdue > 0;
+    const badge = inv.status === 'paid'
+      ? '<span class="badge paid">Payée</span>'
+      : inv.reminders_paused ? '<span class="badge paused">En pause</span>'
+      : overdue ? `<span class="badge overdue">Retard ${inv.days_overdue} j</span>`
+      : '<span class="badge unpaid">En attente</span>';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${esc(inv.number)}</strong></td>
+      <td>${esc(inv.client_name)}<div class="muted">${esc(inv.client_company || inv.client_email)}</div></td>
+      <td><strong>${euros(inv.amount_cents)}</strong></td>
+      <td>${frDate(inv.due_date)}</td>
+      <td>${badge}</td>
+      <td>${inv.reminders_sent}</td>
+      <td class="actions"></td>`;
+    const actions = tr.querySelector('.actions');
+    if (inv.status !== 'paid') {
+      actions.append(
+        btn('Relancer', 'btn-primary', async () => {
+          const r = await api(`/invoices/${inv.id}/send-reminder`, { method: 'POST' });
+          toast(r.delivery === 'sent' ? 'Relance envoyée ✓' : 'Relance journalisée (SMTP non configuré — mode simulation)');
+          refresh();
+        }),
+        btn('Payée ✓', 'btn-ghost', async () => { await api(`/invoices/${inv.id}/paid`, { method: 'POST' }); toast('Facture marquée payée — séquence arrêtée'); refresh(); }),
+        btn(inv.reminders_paused ? 'Reprendre' : 'Pause', 'btn-ghost', async () => { await api(`/invoices/${inv.id}/pause`, { method: 'POST' }); refresh(); }),
+      );
+    } else {
+      actions.append(btn('Supprimer', 'btn-ghost', async () => { await api(`/invoices/${inv.id}`, { method: 'DELETE' }); refresh(); }));
+    }
+    rows.appendChild(tr);
+  }
+
+  const act = $('activity-rows');
+  act.innerHTML = '';
+  $('activity-empty').classList.toggle('hidden', activity.length > 0);
+  const kindLabels = { reminder_1: 'Relance J+3', reminder_2: 'Relance J+10', reminder_3: 'Dernier avis J+20', manual: 'Relance manuelle', onboarding_welcome: 'Email de bienvenue' };
+  for (const e of activity) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${frDate(e.created_at)}</td>
+      <td>${kindLabels[e.kind] || esc(e.kind)}${e.invoice_number ? ' — ' + esc(e.invoice_number) : ''}</td>
+      <td>${esc(e.recipient)}</td>
+      <td class="muted">${esc(e.subject)}</td>
+      <td>${e.delivery === 'sent' ? '✅ Envoyé' : e.delivery === 'failed' ? '❌ Échec' : '🧪 Simulé'}</td>`;
+    act.appendChild(tr);
+  }
+}
+
+function btn(label, cls, onClick) {
+  const b = document.createElement('button');
+  b.className = `btn ${cls} btn-sm`; b.textContent = label;
+  b.addEventListener('click', () => onClick().catch(err => toast(err.message)));
+  return b;
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Modals ---------- */
+function openModal(id) { $(id).classList.remove('hidden'); }
+function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.classList.add('hidden')); }
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeModals));
+document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', (e) => { if (e.target === m) closeModals(); }));
+
+$('btn-add-client').addEventListener('click', () => openModal('modal-client'));
+$('btn-add-invoice').addEventListener('click', () => {
+  if (!clients.length) { toast('Ajoutez d\'abord un client.'); openModal('modal-client'); return; }
+  $('i-client').innerHTML = clients.map(c => `<option value="${c.id}">${esc(c.name)}${c.company ? ' — ' + esc(c.company) : ''}</option>`).join('');
+  openModal('modal-invoice');
+});
+
+$('form-client').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await api('/clients', { method: 'POST', body: { name: $('c-name').value, email: $('c-email').value, company: $('c-company').value } });
+    closeModals(); e.target.reset(); toast('Client ajouté'); refresh();
+  } catch (err) { toast(err.message); }
+});
+
+$('form-invoice').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  try {
+    await api('/invoices', { method: 'POST', body: {
+      client_id: Number($('i-client').value), number: $('i-number').value,
+      amount: $('i-amount').value, due_date: $('i-due').value,
+    }});
+    closeModals(); e.target.reset(); toast('Facture ajoutée — surveillance activée');
+    refresh();
+  } catch (err) { toast(err.message); }
+});
+
+/* ---------- Boot ---------- */
+function showApp() {
+  $('auth').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('user-label').textContent = me.company || me.email;
+  planBanner();
+  refresh().catch(err => toast(err.message));
+}
+
+(async function boot() {
+  renderAuthMode();
+  if (new URLSearchParams(location.search).get('upgraded')) toast('Abonnement activé — merci ! 🎉');
+  try {
+    ({ user: me } = await api('/me'));
+    showApp();
+  } catch {
+    $('auth').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
