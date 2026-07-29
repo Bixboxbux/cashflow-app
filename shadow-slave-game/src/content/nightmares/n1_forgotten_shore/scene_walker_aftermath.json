@@ -1,0 +1,32 @@
+{
+  "id": "n1_walker_aftermath",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Le sable retombe",
+  "body": "Les dunes reprennent leur silence, et ce silence-là n'est plus le même : tu sais maintenant que ce rivage a des habitants d'un autre ordre que le Scavenger, et qu'ils cherchent quelque chose. Toi, peut-être. Ou ce qui t'a amené ici. Le vent gris efface déjà les traces — les siennes comme les tiennes — et l'horizon reprend son air de carte inachevée. Au sud, la ligne sombre de la grève. À l'est, la tour brisée penchée sur son ombre. Et quelque part au pied du versant nord, l'arche de pierre noire attend, avec cette patience terrible des choses qui ont toujours été là.",
+  "choices": [
+    {
+      "id": "walker_to_tower",
+      "label": "Continuer jusqu'à la tour brisée",
+      "outcome": { "text": "Tu reprends ta marche vers l'est, l'œil sur l'horizon. La tour grandit lentement devant toi, et son silence pèse plus lourd qu'avant.", "effects": { "setFlag": { "saw_broken_tower": true } }, "goto": "n1_tower" }
+    },
+    {
+      "id": "walker_to_gate",
+      "label": "Descendre droit vers l'arche, tant que la voie est libre",
+      "outcome": { "text": "Tu obliques vers le nord sans traîner. La descente est longue, exposée, et chaque crête franchie te coûte une seconde de courage — mais rien ne te suit, et l'arche finit par se détacher de la roche devant toi.", "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "walker_dig",
+      "label": "Fouiller le cercle de sable tassé qu'il a laissé derrière lui",
+      "showConditions": [{ "kind": "flawForbids", "op": "!=", "value": "take" }],
+      "test": { "stat": "finesse", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Sous trente centimètres de sable comprimé : un fragment de plaque, courbe, plus léger que le métal et plus dur que l'os, gravé de la même écriture fondue que l'arche. Ce que le Marcheur cherchait, il en avait déjà perdu un morceau.", "effects": { "setFlag": { "has_walker_plate": true }, "stat": { "wits": 1 } }, "goto": "n1_walker_aftermath" },
+      "partial": { "text": "Tu creuses longtemps pour ne trouver qu'un sable dense, tassé en couches concentriques, tiède au toucher. Rien à emporter — sinon la certitude qu'il s'arrêtait ici pour une raison.", "goto": "n1_walker_aftermath" },
+      "failure": { "text": "Le sable se referme sur ton bras jusqu'à l'épaule, et pendant trois secondes très longues, quelque chose en dessous tire dans l'autre sens. Tu t'arraches, tu recules, tu ne recommences pas.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_walker_aftermath" }
+    },
+    {
+      "id": "walker_to_hub",
+      "label": "Redescendre au carrefour des marées",
+      "outcome": { "text": "Tu reprends le chemin de la grève, avec le sentiment désagréable d'avoir vu quelque chose que tu n'aurais pas dû voir. Le carrefour t'accueille, inchangé, indifférent.", "goto": "n1_choice_hub" }
+    }
+  ]
+}

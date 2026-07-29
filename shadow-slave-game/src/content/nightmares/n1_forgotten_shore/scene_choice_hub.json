@@ -7,30 +7,119 @@
     {
       "id": "hunt_scavenger",
       "label": "Traquer le Scavenger avec ta tige de fer",
-      "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "cannot_kill" }],
-      "enableConditions": [{ "kind": "flag", "key": "has_improvised_weapon", "op": "==", "value": true }],
-      "test": { "stat": "vigor", "difficulty": 13, "partialMargin": 3 },
-      "success": { "text": "Tu suis son circuit, tu attends l'angle mort, tu frappes. Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.", "effects": { "killCreature": { "rank": "Dormant", "fragments": 5 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
-      "partial": { "text": "Tu frappes trop tôt. La chose se débat, vous roulez dans les flaques — elle finit immobile, mais ton épaule hurle.", "effects": { "killCreature": { "rank": "Dormant", "fragments": 5 }, "stat": { "vigor": -1 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
-      "failure": { "text": "Le fer glisse sur sa carapace. La chose se retourne, plus vive que sa lenteur ne le laissait croire.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+      "showConditions": [
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "kill"
+        }
+      ],
+      "enableConditions": [
+        {
+          "kind": "flag",
+          "key": "has_improvised_weapon",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "test": {
+        "stat": "vigor",
+        "difficulty": 13,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Tu suis son circuit, tu attends l'angle mort, tu frappes. Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.",
+        "effects": {
+          "killCreature": {
+            "rank": "Dormant",
+            "fragments": 5
+          },
+          "setFlag": {
+            "killed_scavenger": true
+          }
+        },
+        "goto": "n1_hunt_aftermath"
+      },
+      "partial": {
+        "text": "Tu frappes trop tôt. La chose se débat, vous roulez dans les flaques — elle finit immobile, mais ton épaule hurle.",
+        "effects": {
+          "killCreature": {
+            "rank": "Dormant",
+            "fragments": 5
+          },
+          "stat": {
+            "vigor": -1
+          },
+          "setFlag": {
+            "killed_scavenger": true
+          }
+        },
+        "goto": "n1_hunt_aftermath"
+      },
+      "failure": {
+        "text": "Le fer glisse sur sa carapace. La chose se retourne, plus vive que sa lenteur ne le laissait croire.",
+        "effects": {
+          "setFlag": {
+            "scavenger_alert": 2
+          }
+        },
+        "goto": "n1_flee_or_fight"
+      }
     },
     {
       "id": "follow_heartbeat",
       "label": "Descendre vers la fissure d'où monte le battement",
-      "outcome": { "text": "La fissure est plus large qu'elle n'en avait l'air — un passage, presque une porte. Le battement s'y engouffre et toi avec. L'obscurité sent la pierre mouillée et le sommeil.", "goto": "n1_cave" }
+      "outcome": {
+        "text": "La fissure est plus large qu'elle n'en avait l'air — un passage, presque une porte. Le battement s'y engouffre et toi avec. L'obscurité sent la pierre mouillée et le sommeil.",
+        "goto": "n1_cave"
+      }
     },
     {
       "id": "climb_cliff",
       "label": "Escalader la falaise pour voir au-delà du rivage",
-      "test": { "stat": "finesse", "difficulty": 13, "partialMargin": 4 },
-      "success": { "text": "Tes doigts trouvent chaque prise comme s'ils la connaissaient. Le vent du sommet te gifle — un vent enfin vivant.", "effects": { "stat": { "finesse": 1 } }, "goto": "n1_cliff_top" },
-      "partial": { "text": "À mi-hauteur, la roche s'effrite. Tu termines l'ascension en te déchirant les paumes, mais tu termines.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_cliff_top" },
-      "failure": { "text": "La prise cède. Tu chutes sur les galets, le souffle coupé — et le bruit roule le long de la grève comme un appel.", "effects": { "stat": { "vigor": -1 }, "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+      "test": {
+        "stat": "finesse",
+        "difficulty": 13,
+        "partialMargin": 4
+      },
+      "success": {
+        "text": "Tes doigts trouvent chaque prise comme s'ils la connaissaient. Le vent du sommet te gifle — un vent enfin vivant.",
+        "effects": {
+          "stat": {
+            "finesse": 1
+          }
+        },
+        "goto": "n1_cliff_top"
+      },
+      "partial": {
+        "text": "À mi-hauteur, la roche s'effrite. Tu termines l'ascension en te déchirant les paumes, mais tu termines.",
+        "effects": {
+          "stat": {
+            "vigor": -1
+          }
+        },
+        "goto": "n1_cliff_top"
+      },
+      "failure": {
+        "text": "La prise cède. Tu chutes sur les galets, le souffle coupé — et le bruit roule le long de la grève comme un appel.",
+        "effects": {
+          "stat": {
+            "vigor": -1
+          },
+          "setFlag": {
+            "scavenger_alert": 2
+          }
+        },
+        "goto": "n1_flee_or_fight"
+      }
     },
     {
       "id": "wade_pools",
       "label": "T'accroupir près des flaques qui luisent, et regarder",
-      "outcome": { "text": "Tu t'agenouilles au bord de la première flaque. L'eau y est plus profonde qu'aucune marée ne l'explique — et quelque chose, au fond, te regarde regarder.", "goto": "n1_tide_pools" }
+      "outcome": {
+        "text": "Tu t'agenouilles au bord de la première flaque. L'eau y est plus profonde qu'aucune marée ne l'explique — et quelque chose, au fond, te regarde regarder.",
+        "goto": "n1_tide_pools"
+      }
     }
   ]
 }

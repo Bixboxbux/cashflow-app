@@ -8,6 +8,8 @@ import sceneFleeOrFight from './scene_flee_or_fight.json';
 import sceneHuntAftermath from './scene_hunt_aftermath.json';
 import sceneCave from './scene_cave.json';
 import sceneCliffTop from './scene_cliff_top.json';
+import sceneDunesWalker from './scene_dunes_walker.json';
+import sceneWalkerAftermath from './scene_walker_aftermath.json';
 import sceneTower from './scene_tower.json';
 import sceneTowerAfter from './scene_tower_after.json';
 import sceneTidePools from './scene_tide_pools.json';
@@ -24,6 +26,8 @@ export const forgottenShoreScenes: Scene[] = [
   sceneHuntAftermath,
   sceneCave,
   sceneCliffTop,
+  sceneDunesWalker,
+  sceneWalkerAftermath,
   sceneTower,
   sceneTowerAfter,
   sceneTidePools,

@@ -51,11 +51,29 @@ for (const { path, scene } of scenes) {
   }
   for (const choice of scene.choices ?? []) {
     const outcomes = [choice.outcome, choice.success, choice.partial, choice.failure];
-    if (!outcomes.some(Boolean)) {
+    // Un choix `aspectExpression` tire son texte de la table des Aspects.
+    if (!outcomes.some(Boolean) && !choice.aspectExpression) {
       errors.push(`${where} / choix "${choice.id}" : aucune issue définie`);
     }
     if (choice.test && !(choice.success && choice.failure)) {
       errors.push(`${where} / choix "${choice.id}" : test sans success+failure`);
+    }
+  }
+
+  // Garde anti-impasse : aucune Flaw ne doit pouvoir vider une scène.
+  // Un choix `aspectExpression` ne compte pas (absent avant l'Éveil).
+  const PROHIBITIONS = ['kill', 'lie', 'flee', 'ignore', 'rest', 'refuse', 'take', 'see', 'touch'];
+  for (const prohibition of PROHIBITIONS) {
+    const remaining = (scene.choices ?? []).filter((choice) => {
+      if (choice.aspectExpression) return false;
+      return !(choice.showConditions ?? []).some(
+        (c) => c.kind === 'flawForbids' && c.op === '!=' && c.value === prohibition,
+      );
+    }).length;
+    if ((scene.choices?.length ?? 0) > 0 && remaining < 2) {
+      errors.push(
+        `${where} : une Flaw interdisant "${prohibition}" ne laisse que ${remaining} choix (minimum 2)`,
+      );
     }
   }
 }

@@ -1,0 +1,41 @@
+{
+  "id": "n1_dunes_walker",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Le Marcheur des dunes",
+  "body": "Il traverse les dunes à contre-pente, très lentement, et il est grand — deux fois toi, peut-être trois. Une silhouette d'homme étirée jusqu'à l'absurde, drapée de sable qui coule sans jamais découvrir ce qu'il y a dessous. À chaque pas, le sable se tasse en cercle autour de lui comme s'il pesait le poids d'une maison. Ce n'est pas le Scavenger : le Scavenger fouillait, celui-ci cherche. Sa tête sans visage balaie l'horizon par saccades régulières, et tu comprends avec un froid net dans le ventre qu'il ne balaie pas au hasard — il quadrille. Méthodiquement. Il n'a pas encore atteint ton secteur. Ça ne durera pas.",
+  "choices": [
+    {
+      "id": "walker_ambush",
+      "label": "L'attendre enterré dans le sable et frapper quand il passera",
+      "showConditions": [{ "kind": "flawForbids", "op": "!=", "value": "kill" }],
+      "enableConditions": [{ "kind": "flag", "key": "has_improvised_weapon", "op": "==", "value": true }],
+      "test": { "stat": "resolve", "difficulty": 15, "partialMargin": 3 },
+      "success": { "text": "Tu t'enterres jusqu'aux yeux et tu attends que le sol vibre. Quand il passe au-dessus, tu jaillis et tu plantes le fer dans le creux du genou. Le colosse s'effondre en pluie de sable — et la vague d'essence qui te traverse alors n'a plus rien à voir avec le Scavenger : c'est un torrent brûlant qui te plie en deux et te laisse à genoux, riant sans savoir pourquoi.", "effects": { "killCreature": { "rank": "Awakened", "fragments": 40 }, "setFlag": { "killed_walker": true } }, "goto": "n1_walker_aftermath" },
+      "partial": { "text": "Tu frappes trop tôt. Le fer entre quand même, le colosse s'affaisse — mais sa main de sable se referme sur ton torse pendant la chute et te broie contre le sol avant de se défaire.", "effects": { "killCreature": { "rank": "Awakened", "fragments": 40 }, "stat": { "vigor": -2 }, "setFlag": { "killed_walker": true } }, "goto": "n1_walker_aftermath" },
+      "failure": { "text": "Le sable te trahit : il se tasse sous toi une seconde avant ton bond. La tête sans visage se tourne, et pour la première fois depuis ton arrivée, quelque chose dans ce Cauchemar te regarde vraiment.", "effects": { "setFlag": { "walker_hunting": true }, "stat": { "resolve": -1 } }, "goto": "n1_walker_aftermath" }
+    },
+    {
+      "id": "walker_observe",
+      "label": "Ne pas bouger, et apprendre son quadrillage",
+      "showConditions": [{ "kind": "flawForbids", "op": "!=", "value": "see" }],
+      "test": { "stat": "wits", "difficulty": 13, "partialMargin": 3 },
+      "success": { "text": "Neuf pas au nord, un demi-tour, neuf pas au sud, décalage d'une longueur vers l'est. Il ratisse le désert comme on tond une pelouse — et il lui reste des heures avant d'atteindre la tour. Tu sais désormais où il sera, et quand. C'est plus utile qu'une arme.", "effects": { "stat": { "wits": 1 }, "setFlag": { "knows_walker_pattern": true } }, "goto": "n1_walker_aftermath" },
+      "partial": { "text": "Un motif, oui, mais tu perds le compte au troisième demi-tour. Tu en retiens l'essentiel : il va vers l'est, donc l'ouest est libre. Pour l'instant.", "goto": "n1_walker_aftermath" },
+      "failure": { "text": "À force de le fixer, ta perception se dérègle : les dunes se mettent à respirer et le colosse à clignoter d'un point à l'autre de l'horizon. Tu détournes les yeux, la nausée aux dents.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_walker_aftermath" }
+    },
+    {
+      "id": "walker_avoid",
+      "label": "Contourner très largement par l'ouest, et le laisser à ses affaires",
+      "showConditions": [{ "kind": "flawForbids", "op": "!=", "value": "ignore" }],
+      "outcome": { "text": "Tu fais un détour absurde, ridicule, humiliant — et parfaitement efficace. Le colosse continue son quadrillage sans jamais savoir que tu es passé. Il n'y a aucune gloire là-dedans, et tu es toujours vivant. Les deux sont peut-être liés.", "effects": { "stat": { "wits": 1 }, "setFlag": { "avoided_walker": true } }, "goto": "n1_walker_aftermath" }
+    },
+    {
+      "id": "walker_call",
+      "label": "Sortir à découvert et l'appeler",
+      "test": { "stat": "resolve", "difficulty": 14, "partialMargin": 4 },
+      "success": { "text": "Ta voix porte loin dans le désert gris. Le colosse s'arrête net. Il se tourne vers toi, penche sa tête sans visage — et te salue. Une inclinaison lente, presque courtoise. Puis il reprend son quadrillage, en évitant soigneusement ton secteur. Tu ne sauras jamais pourquoi, et tu y penseras longtemps.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "walker_saluted": true } }, "goto": "n1_walker_aftermath" },
+      "partial": { "text": "Il s'arrête. Il t'écoute. Puis il reprend sa marche exactement comme avant, sans t'accorder plus d'attention qu'à un caillou qui aurait crié. C'est vexant, et c'est une chance.", "goto": "n1_walker_aftermath" },
+      "failure": { "text": "Il t'entend. Il vient. Pas vite — mais il vient, et il ne s'arrêtera plus. Tu détales vers la tour en sachant que ce répit est un emprunt.", "effects": { "setFlag": { "walker_hunting": true }, "stat": { "vigor": -1 } }, "goto": "n1_walker_aftermath" }
+    }
+  ]
+}

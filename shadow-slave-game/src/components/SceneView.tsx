@@ -5,10 +5,12 @@ import Link from 'next/link';
 import type { Effect } from '@/types/game';
 import type { Resolution } from '@/engine/resolve';
 import { evaluateAll } from '@/engine/conditions';
+import { materializeChoice } from '@/engine/expression';
 import { getScene } from '@/content/scenes';
 import { useGameStore, type GameResolution } from '@/store/gameStore';
 import { Hud } from './Hud';
 import { CreationView } from './CreationView';
+import { NightmareSummary } from './NightmareSummary';
 
 const RESULT_LABELS: Record<Resolution['kind'], string> = {
   success: 'Réussite',
@@ -202,6 +204,8 @@ export function SceneView() {
             <div className="mt-2 flex flex-col gap-3" role="group" aria-label="Choix">
               {scene.choices
                 .filter((choice) => evaluateAll(choice.showConditions, character))
+                .map((raw) => materializeChoice(raw, character))
+                .filter((choice): choice is NonNullable<typeof choice> => choice !== null)
                 .map((choice) => {
                   const enabled = evaluateAll(choice.enableConditions, character);
                   return (
@@ -222,21 +226,8 @@ export function SceneView() {
                 })}
             </div>
           ) : (
-            /* Scène terminale : fin de démo / de chapitre */
-            <div className="mt-2 flex flex-col gap-3">
-              <button
-                onClick={resetGame}
-                className="min-h-[44px] w-full rounded-lg bg-accent-deep px-6 py-3.5 text-lg font-medium text-foreground transition-colors hover:bg-accent-deep/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                Nouvelle partie — un autre Éveil t&apos;attend
-              </button>
-              <Link
-                href="/"
-                className="min-h-[44px] w-full rounded-lg border border-accent-deep px-6 py-3 text-center text-accent transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-              >
-                Retour à l&apos;accueil
-              </Link>
-            </div>
+            /* Scène terminale : bilan de fin de Cauchemar */
+            <NightmareSummary character={character} onRestart={resetGame} />
           )}
         </>
       )}

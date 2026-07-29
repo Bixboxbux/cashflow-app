@@ -38,6 +38,16 @@ const NIGHTMARE_1_LOOT: LootRule[] = [
     },
   },
   {
+    flag: 'has_walker_plate',
+    memory: {
+      id: 'walker_plate',
+      name: 'Éclat de Plaque du Marcheur',
+      type: 'Armor',
+      tier: 2,
+      effects: { vigor: 1 },
+    },
+  },
+  {
     flag: 'marked_by_reflection',
     memory: {
       id: 'silver_trace',

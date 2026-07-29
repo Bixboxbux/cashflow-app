@@ -4,7 +4,7 @@ import { FLAWS, type FlawDef } from '@/content/flaws';
 
 // L'Éveil (fin du Premier Cauchemar) : le Spell attribue un Aspect et une
 // Flaw. Règle canon : une Flaw plus sévère => un Aspect au potentiel plus
-// élevé (façon Cassie). L'Aspect Divin (et donc une Classe) est très rare.
+// élevé. L'Aspect Divin (et donc une Classe) est très rare.
 
 const DIVINE_CHANCE = 0.02;
 
@@ -45,6 +45,7 @@ export function drawAwakening(rng: () => number = Math.random): AwakeningResult 
     id: aspectDef.id,
     name: aspectDef.name,
     descriptor: aspectDef.descriptor,
+    category: aspectDef.category,
     rankPotential,
     unlockedAbilities: [],
   };
@@ -53,6 +54,7 @@ export function drawAwakening(rng: () => number = Math.random): AwakeningResult 
     name: flawDef.name,
     description: flawDef.description,
     severity: flawDef.severity,
+    forbids: [...flawDef.forbids],
   };
   // Classe uniquement pour un Aspect Divin ; on commence à 1 noyau (Beast).
   return { aspect, flaw, className: divine ? CLASSES[0] : undefined };

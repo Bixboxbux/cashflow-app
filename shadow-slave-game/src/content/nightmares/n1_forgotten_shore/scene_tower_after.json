@@ -7,21 +7,71 @@
     {
       "id": "tower_to_gate",
       "label": "Marcher vers l'arche sans plus te retourner",
-      "outcome": { "text": "Le sable efface tes pas à mesure. Quand tu atteins le pied de la falaise, l'arche de pierre noire se dresse devant toi — et de près, elle bat, elle aussi, au rythme du cœur enterré.", "goto": "n1_awakening_gate" }
+      "outcome": {
+        "text": "Le sable efface tes pas à mesure. Quand tu atteins le pied de la falaise, l'arche de pierre noire se dresse devant toi — et de près, elle bat, elle aussi, au rythme du cœur enterré.",
+        "goto": "n1_awakening_gate"
+      }
     },
     {
       "id": "tower_to_hub",
       "label": "Redescendre d'abord vers la grève, vérifier ce que tu y as laissé",
-      "outcome": { "text": "Tu reprends le chemin de la grève. Le carrefour des marées t'accueille comme si tu n'étais jamais parti — et c'est peut-être ça, le plus inquiétant.", "goto": "n1_choice_hub" }
+      "outcome": {
+        "text": "Tu reprends le chemin de la grève. Le carrefour des marées t'accueille comme si tu n'étais jamais parti — et c'est peut-être ça, le plus inquiétant.",
+        "goto": "n1_choice_hub"
+      }
     },
     {
       "id": "tower_search_again",
       "label": "Retourner fouiller la tour, il doit rester quelque chose",
-      "showConditions": [{ "kind": "flag", "key": "tower_searched_twice", "op": "!=", "value": true }],
-      "test": { "stat": "wits", "difficulty": 13, "partialMargin": 3 },
-      "success": { "text": "Sous une dalle descellée de l'escalier, une fiole de verre épais, scellée à la cire, où dort un liquide clair. Quelqu'un l'a cachée là pour quelqu'un d'autre. Ce quelqu'un d'autre, ce sera toi.", "effects": { "setFlag": { "has_sealed_vial": true, "tower_searched_twice": true } }, "goto": "n1_tower_after" },
-      "partial": { "text": "Rien que de la poussière, des niches vides et le regard peint des silhouettes. La tour a donné ce qu'elle avait à donner.", "effects": { "setFlag": { "tower_searched_twice": true } }, "goto": "n1_tower_after" },
-      "failure": { "text": "En soulevant une dalle, tu réveilles un nid de choses pâles et véloces qui détalent sur tes bras. Elles ne mordent pas. Tu aurais préféré qu'elles mordent plutôt que ce contact.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "tower_searched_twice": true } }, "goto": "n1_tower_after" }
+      "showConditions": [
+        {
+          "kind": "flag",
+          "key": "tower_searched_twice",
+          "op": "!=",
+          "value": true
+        },
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "take"
+        }
+      ],
+      "test": {
+        "stat": "wits",
+        "difficulty": 13,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Sous une dalle descellée de l'escalier, une fiole de verre épais, scellée à la cire, où dort un liquide clair. Quelqu'un l'a cachée là pour quelqu'un d'autre. Ce quelqu'un d'autre, ce sera toi.",
+        "effects": {
+          "setFlag": {
+            "has_sealed_vial": true,
+            "tower_searched_twice": true
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "partial": {
+        "text": "Rien que de la poussière, des niches vides et le regard peint des silhouettes. La tour a donné ce qu'elle avait à donner.",
+        "effects": {
+          "setFlag": {
+            "tower_searched_twice": true
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "failure": {
+        "text": "En soulevant une dalle, tu réveilles un nid de choses pâles et véloces qui détalent sur tes bras. Elles ne mordent pas. Tu aurais préféré qu'elles mordent plutôt que ce contact.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          },
+          "setFlag": {
+            "tower_searched_twice": true
+          }
+        },
+        "goto": "n1_tower_after"
+      }
     }
   ]
 }

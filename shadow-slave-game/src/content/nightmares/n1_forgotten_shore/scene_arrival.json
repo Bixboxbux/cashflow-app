@@ -7,28 +7,116 @@
     {
       "id": "approach_quiet",
       "label": "T'approcher sans un bruit pour observer la créature",
-      "test": { "stat": "finesse", "difficulty": 12, "partialMargin": 3 },
-      "success": { "text": "Tu glisses entre les rochers. La chose est un Scavenger Dormant, aveugle, qui ne t'a pas senti. Tu notes ses angles morts.", "effects": { "setFlag": { "knows_scavenger_weakness": true }, "stat": { "wits": 1 } }, "goto": "n1_choice_hub" },
-      "partial": { "text": "Un galet roule. La créature se fige, puis reprend. Tu t'es trahi à moitié.", "effects": { "setFlag": { "scavenger_alert": 1 } }, "goto": "n1_choice_hub" },
-      "failure": { "text": "Le galet claque comme un os brisé. La chose tourne vers toi une face sans yeux — et se met à ramper, vite.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+      "test": {
+        "stat": "finesse",
+        "difficulty": 12,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Tu glisses entre les rochers. La chose est un Scavenger Dormant, aveugle, qui ne t'a pas senti. Tu notes ses angles morts.",
+        "effects": {
+          "setFlag": {
+            "knows_scavenger_weakness": true
+          },
+          "stat": {
+            "wits": 1
+          }
+        },
+        "goto": "n1_choice_hub"
+      },
+      "partial": {
+        "text": "Un galet roule. La créature se fige, puis reprend. Tu t'es trahi à moitié.",
+        "effects": {
+          "setFlag": {
+            "scavenger_alert": 1
+          }
+        },
+        "goto": "n1_choice_hub"
+      },
+      "failure": {
+        "text": "Le galet claque comme un os brisé. La chose tourne vers toi une face sans yeux — et se met à ramper, vite.",
+        "effects": {
+          "setFlag": {
+            "scavenger_alert": 2
+          }
+        },
+        "goto": "n1_flee_or_fight"
+      },
+      "showConditions": [
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "see"
+        }
+      ]
     },
     {
       "id": "listen_dark",
       "label": "Fermer les yeux et écouter ce que cache le silence",
-      "test": { "stat": "resolve", "difficulty": 11, "partialMargin": 3 },
-      "success": { "text": "Sous le ressac absent, tu l'entends : un battement sourd, lent, sous les galets. Comme un cœur enterré quelque part au nord.", "effects": { "setFlag": { "heard_heartbeat": true }, "stat": { "wits": 1 } }, "goto": "n1_choice_hub" },
-      "partial": { "text": "Un rythme, peut-être. Ou ton propre sang dans tes oreilles. Difficile à dire, ici.", "effects": { "setFlag": { "heard_heartbeat": true } }, "goto": "n1_choice_hub" },
-      "failure": { "text": "Le silence t'écoute plus fort que tu ne l'écoutes. Tu rouvres les yeux en sursaut, le souffle court, sans savoir pourquoi.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_choice_hub" }
+      "test": {
+        "stat": "resolve",
+        "difficulty": 11,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Sous le ressac absent, tu l'entends : un battement sourd, lent, sous les galets. Comme un cœur enterré quelque part au nord.",
+        "effects": {
+          "setFlag": {
+            "heard_heartbeat": true
+          },
+          "stat": {
+            "wits": 1
+          }
+        },
+        "goto": "n1_choice_hub"
+      },
+      "partial": {
+        "text": "Un rythme, peut-être. Ou ton propre sang dans tes oreilles. Difficile à dire, ici.",
+        "effects": {
+          "setFlag": {
+            "heard_heartbeat": true
+          }
+        },
+        "goto": "n1_choice_hub"
+      },
+      "failure": {
+        "text": "Le silence t'écoute plus fort que tu ne l'écoutes. Tu rouvres les yeux en sursaut, le souffle court, sans savoir pourquoi.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          }
+        },
+        "goto": "n1_choice_hub"
+      }
     },
     {
       "id": "call_aspect",
       "label": "Tirer sur ce qui frémit en toi, et l'obliger à répondre",
-      "outcome": { "text": "Tu fermes le poing sur ce frémissement intérieur et tu tires. Il te répond par une douleur aveuglante — ce qui dort en toi n'est pas prêt, et il te le fait payer.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "forced_aspect_early": true } }, "goto": "n1_choice_hub" }
+      "outcome": {
+        "text": "Tu fermes le poing sur ce frémissement intérieur et tu tires. Il te répond par une douleur aveuglante — ce qui dort en toi n'est pas prêt, et il te le fait payer.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          },
+          "setFlag": {
+            "forced_aspect_early": true
+          }
+        },
+        "goto": "n1_choice_hub"
+      }
     },
     {
       "id": "search_shore",
       "label": "Ignorer la créature et fouiller la grève pour une arme",
-      "outcome": { "text": "Entre deux rochers, une tige de fer rouillée. Ce n'est pas une Memory, mais ça tient dans la main.", "effects": { "setFlag": { "has_improvised_weapon": true } }, "goto": "n1_choice_hub" }
+      "outcome": {
+        "text": "Entre deux rochers, une tige de fer rouillée. Ce n'est pas une Memory, mais ça tient dans la main.",
+        "effects": {
+          "setFlag": {
+            "has_improvised_weapon": true
+          }
+        },
+        "goto": "n1_choice_hub"
+      }
     }
   ]
 }

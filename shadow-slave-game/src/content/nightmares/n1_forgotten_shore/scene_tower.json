@@ -7,26 +7,134 @@
     {
       "id": "pry_relic",
       "label": "Dégager l'éclat incrusté dans la fresque",
-      "test": { "stat": "finesse", "difficulty": 12, "partialMargin": 3 },
-      "success": { "text": "Tu dégages l'objet sans abîmer la fresque : un fragment de miroir poli, monté sur un anneau de bronze vert-de-grisé. Il est tiède. Il n'a aucune raison d'être tiède.", "effects": { "setFlag": { "has_tower_relic": true }, "stat": { "finesse": 1 } }, "goto": "n1_tower_after" },
-      "partial": { "text": "Le plâtre cède d'un bloc et la moitié de la fresque s'effondre en poussière. Dans tes mains : un fragment de miroir sur un anneau de bronze. Dans ton dos : le sentiment très net d'avoir cassé quelque chose d'irremplaçable.", "effects": { "setFlag": { "has_tower_relic": true, "defaced_fresco": true } }, "goto": "n1_tower_after" },
-      "failure": { "text": "L'éclat refuse de bouger — et à ton troisième essai, la tour entière gémit au-dessus de toi. Le message est clair. Tu recules les mains vides.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_tower_after" }
+      "test": {
+        "stat": "finesse",
+        "difficulty": 12,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Tu dégages l'objet sans abîmer la fresque : un fragment de miroir poli, monté sur un anneau de bronze vert-de-grisé. Il est tiède. Il n'a aucune raison d'être tiède.",
+        "effects": {
+          "setFlag": {
+            "has_tower_relic": true
+          },
+          "stat": {
+            "finesse": 1
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "partial": {
+        "text": "Le plâtre cède d'un bloc et la moitié de la fresque s'effondre en poussière. Dans tes mains : un fragment de miroir sur un anneau de bronze. Dans ton dos : le sentiment très net d'avoir cassé quelque chose d'irremplaçable.",
+        "effects": {
+          "setFlag": {
+            "has_tower_relic": true,
+            "defaced_fresco": true
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "failure": {
+        "text": "L'éclat refuse de bouger — et à ton troisième essai, la tour entière gémit au-dessus de toi. Le message est clair. Tu recules les mains vides.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "showConditions": [
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "take"
+        }
+      ]
     },
     {
       "id": "study_fresco",
       "label": "Étudier la fresque avant de toucher à quoi que ce soit",
-      "test": { "stat": "wits", "difficulty": 12, "partialMargin": 3 },
-      "success": { "text": "Les silhouettes ne prient pas l'arche — elles la franchissent. Une par une. Et la dernière de la file, celle qui tient l'éclat brillant, regarde par-dessus son épaule quelque chose que le peintre n'a pas osé représenter. Tu comprends : l'arche est une sortie. La fresque, un mode d'emploi.", "effects": { "stat": { "wits": 1 }, "setFlag": { "understood_fresco": true } }, "goto": "n1_tower_after" },
-      "partial": { "text": "Des silhouettes, une arche, une procession. Un rituel de passage, peut-être. Le sens exact se dérobe, mais une chose est sûre : cette arche-là et celle de la falaise ne font qu'une.", "effects": { "setFlag": { "understood_fresco": false } }, "goto": "n1_tower_after" },
-      "failure": { "text": "Plus tu fixes la fresque, plus les silhouettes semblent avoir légèrement changé de position depuis ton dernier regard. Tu décides que tu as assez étudié.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_tower_after" }
+      "test": {
+        "stat": "wits",
+        "difficulty": 12,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Les silhouettes ne prient pas l'arche — elles la franchissent. Une par une. Et la dernière de la file, celle qui tient l'éclat brillant, regarde par-dessus son épaule quelque chose que le peintre n'a pas osé représenter. Tu comprends : l'arche est une sortie. La fresque, un mode d'emploi.",
+        "effects": {
+          "stat": {
+            "wits": 1
+          },
+          "setFlag": {
+            "understood_fresco": true
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "partial": {
+        "text": "Des silhouettes, une arche, une procession. Un rituel de passage, peut-être. Le sens exact se dérobe, mais une chose est sûre : cette arche-là et celle de la falaise ne font qu'une.",
+        "effects": {
+          "setFlag": {
+            "understood_fresco": false
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "failure": {
+        "text": "Plus tu fixes la fresque, plus les silhouettes semblent avoir légèrement changé de position depuis ton dernier regard. Tu décides que tu as assez étudié.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "showConditions": [
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "see"
+        }
+      ]
     },
     {
       "id": "climb_stairs",
       "label": "Monter l'escalier en vis, jusqu'à la cassure",
-      "test": { "stat": "vigor", "difficulty": 11, "partialMargin": 3 },
-      "success": { "text": "L'escalier tient. De la cassure, à ciel ouvert, tu domines tout le Cauchemar — et tu vois ce que la falaise cachait : au large, sous la mer de verre, une ombre immense, enroulée sur elle-même, qui bat au rythme exact du cœur enterré. Tu redescends très doucement.", "effects": { "stat": { "wits": 1 }, "setFlag": { "saw_the_sleeper_below": true } }, "goto": "n1_tower_after" },
-      "partial": { "text": "Une marche cède sous toi au deux-tiers de la montée. Tu te rattrapes de justesse, le cœur au bord des lèvres, et tu renonces à la vue.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_tower_after" },
-      "failure": { "text": "L'escalier s'effondre sur trois mètres et toi avec. Le sol de la tour t'accueille sans douceur, dans un nuage de poussière séculaire.", "effects": { "stat": { "vigor": -2 } }, "goto": "n1_tower_after" }
+      "test": {
+        "stat": "vigor",
+        "difficulty": 11,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "L'escalier tient. De la cassure, à ciel ouvert, tu domines tout le Cauchemar — et tu vois ce que la falaise cachait : au large, sous la mer de verre, une ombre immense, enroulée sur elle-même, qui bat au rythme exact du cœur enterré. Tu redescends très doucement.",
+        "effects": {
+          "stat": {
+            "wits": 1
+          },
+          "setFlag": {
+            "saw_the_sleeper_below": true
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "partial": {
+        "text": "Une marche cède sous toi au deux-tiers de la montée. Tu te rattrapes de justesse, le cœur au bord des lèvres, et tu renonces à la vue.",
+        "effects": {
+          "stat": {
+            "vigor": -1
+          }
+        },
+        "goto": "n1_tower_after"
+      },
+      "failure": {
+        "text": "L'escalier s'effondre sur trois mètres et toi avec. Le sol de la tour t'accueille sans douceur, dans un nuage de poussière séculaire.",
+        "effects": {
+          "stat": {
+            "vigor": -2
+          }
+        },
+        "goto": "n1_tower_after"
+      }
     }
   ]
 }

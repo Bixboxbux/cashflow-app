@@ -24,19 +24,40 @@ export interface Stats {
   resolve: number;  // volonté / sang-froid
 }
 
+/** Familles d'Aspects : permettent de gater des choix sans écrire une
+ *  variante par Aspect (ex. « un Aspect de furtivité ouvre ce passage »). */
+export type AspectCategory =
+  | 'furtivite' | 'perception' | 'force' | 'sang' | 'esprit' | 'matiere' | 'destin';
+
 export interface Aspect {
   id: string;
   name: string;          // ex. "Ombre", "Reflet", "Cendre"
   descriptor: string;    // révélé lentement, jamais tout d'un coup
+  category: AspectCategory;
   rankPotential: Rank;   // potentiel (Flaw sévère => Aspect extraordinaire)
   unlockedAbilities: string[]; // révélées AUX PALIERS, pas d'arbre
 }
+
+/** Interdits mécaniques posés par une Flaw. Une scène gate ses choix
+ *  dessus (kind: 'flawForbids'), donc TOUTE Flaw qui interdit de tuer
+ *  ferme automatiquement TOUS les choix de mise à mort du jeu. */
+export type FlawProhibition =
+  | 'kill'   // donner la mort
+  | 'lie'    // tromper, dissimuler
+  | 'flee'   // rompre le combat, reculer
+  | 'ignore' // passer son chemin devant un mystère
+  | 'rest'   // dormir, s'arrêter, souffler
+  | 'refuse' // décliner un défi ou une demande directe
+  | 'take'   // prendre ce qui n'est pas donné
+  | 'see'    // se fier à ses yeux
+  | 'touch'; // toucher à mains nues la matière du Cauchemar
 
 export interface Flaw {
   id: string;
   name: string;          // ex. "Ne peut pas tuer"
   description: string;
   severity: 1 | 2 | 3;   // sévérité forte => Aspect plus fort
+  forbids: FlawProhibition[];
 }
 
 export interface Memory {
@@ -66,7 +87,13 @@ export interface Character {
 export type Comparator = '>=' | '>' | '<=' | '<' | '==' | '!=';
 
 export interface Condition {
-  kind: 'stat' | 'flag' | 'aspect' | 'flaw' | 'rank' | 'fragments' | 'hasMemory';
+  kind:
+    | 'stat' | 'flag' | 'aspect' | 'flaw' | 'rank' | 'fragments' | 'hasMemory'
+    /** value = FlawProhibition ; '==' => la Flaw l'interdit, '!=' => elle ne l'interdit pas */
+    | 'flawForbids'
+    /** value = AspectCategory */
+    | 'aspectCategory'
+    | 'mastery';
   key?: string;
   op?: Comparator;
   value?: number | string | boolean;
@@ -95,6 +122,10 @@ export interface Outcome {
 export interface Choice {
   id: string;
   label: string;                  // texte du bouton, court, psychologiquement distinct
+  /** Choix « expression d'Aspect » : libellé et issue tirés de la table des
+   *  Aspects (content/aspects.ts), un texte propre à chaque Aspect. Permet à
+   *  24 Aspects d'avoir leur moment sans 24 entrées dans chaque scène. */
+  aspectExpression?: 'awakening' | 'night';
   showConditions?: Condition[];   // si non rempli, le choix n'apparaît pas
   enableConditions?: Condition[]; // visible mais grisé si non rempli
   test?: {

@@ -26,6 +26,22 @@ Puis ouvrir http://localhost:3000 (idéalement en mode mobile dans les
 outils développeur du navigateur, ou depuis un téléphone sur le même
 réseau).
 
+## Contenu du jeu
+
+- **24 Aspects** (`src/content/aspects.ts`) répartis en 7 familles, chacun
+  avec ses abilities de palier et ses expressions propres.
+- **18 Flaws** (`src/content/flaws.ts`) portant 9 interdits mécaniques
+  (`kill`, `lie`, `flee`, `ignore`, `rest`, `refuse`, `take`, `see`,
+  `touch`) que les scènes consultent — une Flaw ferme donc réellement des
+  choix, partout.
+- **16 scènes** pour le Premier Cauchemar, en hub-and-spoke.
+
+Pour écrire du contenu sans coder : voir **[docs/ecrire-une-scene.md](docs/ecrire-une-scene.md)**.
+
+```bash
+npm run validate:content   # vérifie liens, choix, longueurs, impasses
+```
+
 ## Structure (au fil des phases)
 
 - `src/app/` — pages (accueil, jeu)
@@ -42,5 +58,5 @@ réseau).
 | 2 | Tests chiffrés (d20) + conditions | ✅ |
 | 3 | Création de perso + Éveil (Aspect/Flaw) | ✅ |
 | 4 | Progression canon (Fragments, rangs, Memories) | ✅ |
-| 5 | Premier Cauchemar complet (15-25 scènes) | ⏳ |
+| 5 | Premier Cauchemar complet (16 scènes), bilan, export/import | ✅ |
 | 6 | Déploiement Vercel | ⏳ |

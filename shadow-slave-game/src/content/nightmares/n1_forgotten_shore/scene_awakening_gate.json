@@ -7,21 +7,80 @@
     {
       "id": "cross_gate",
       "label": "Franchir le seuil",
-      "outcome": { "text": "Tu entres dans le noir d'avant les rêves. Il se referme sur toi sans violence, comme une main sur une luciole — et alors, seulement alors, une voix sans voix se met à parler. Elle prononce deux vérités que tu es seul à pouvoir entendre : ton don, et son prix.", "effects": { "awaken": true, "setFlag": { "crossed_gate": true } }, "goto": "n1_awakening" }
+      "outcome": {
+        "text": "Tu entres dans le noir d'avant les rêves. Il se referme sur toi sans violence, comme une main sur une luciole — et alors, seulement alors, une voix sans voix se met à parler. Elle prononce deux vérités que tu es seul à pouvoir entendre : ton don, et son prix.",
+        "effects": {
+          "awaken": true,
+          "setFlag": {
+            "crossed_gate": true
+          }
+        },
+        "goto": "n1_awakening"
+      }
     },
     {
       "id": "study_runes",
       "label": "Étudier d'abord les veines qui courent dans la pierre",
-      "showConditions": [{ "kind": "flag", "key": "studied_gate", "op": "!=", "value": true }],
-      "test": { "stat": "wits", "difficulty": 12, "partialMargin": 3 },
-      "success": { "text": "Ce ne sont pas des veines : c'est une écriture, si ancienne qu'elle a fondu dans la pierre. Tu n'en déchiffres qu'un seul mot, répété tout du long, comme un avertissement ou une bénédiction : « Éveille-toi ».", "effects": { "stat": { "wits": 1 }, "setFlag": { "studied_gate": true, "read_gate_word": true } }, "goto": "n1_awakening_gate" },
-      "partial": { "text": "Les veines dessinent des motifs qui se répètent — un langage, sûrement. Mais il te faudrait des années. Ou de meilleurs yeux que les tiens.", "effects": { "setFlag": { "studied_gate": true } }, "goto": "n1_awakening_gate" },
-      "failure": { "text": "À force de suivre les veines du regard, elles se mettent à bouger. Ou tes yeux. Tu clignes fort et tu recules d'un pas prudent.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "studied_gate": true } }, "goto": "n1_awakening_gate" }
+      "showConditions": [
+        {
+          "kind": "flag",
+          "key": "studied_gate",
+          "op": "!=",
+          "value": true
+        },
+        {
+          "kind": "flawForbids",
+          "op": "!=",
+          "value": "see"
+        }
+      ],
+      "test": {
+        "stat": "wits",
+        "difficulty": 12,
+        "partialMargin": 3
+      },
+      "success": {
+        "text": "Ce ne sont pas des veines : c'est une écriture, si ancienne qu'elle a fondu dans la pierre. Tu n'en déchiffres qu'un seul mot, répété tout du long, comme un avertissement ou une bénédiction : « Éveille-toi ».",
+        "effects": {
+          "stat": {
+            "wits": 1
+          },
+          "setFlag": {
+            "studied_gate": true,
+            "read_gate_word": true
+          }
+        },
+        "goto": "n1_awakening_gate"
+      },
+      "partial": {
+        "text": "Les veines dessinent des motifs qui se répètent — un langage, sûrement. Mais il te faudrait des années. Ou de meilleurs yeux que les tiens.",
+        "effects": {
+          "setFlag": {
+            "studied_gate": true
+          }
+        },
+        "goto": "n1_awakening_gate"
+      },
+      "failure": {
+        "text": "À force de suivre les veines du regard, elles se mettent à bouger. Ou tes yeux. Tu clignes fort et tu recules d'un pas prudent.",
+        "effects": {
+          "stat": {
+            "resolve": -1
+          },
+          "setFlag": {
+            "studied_gate": true
+          }
+        },
+        "goto": "n1_awakening_gate"
+      }
     },
     {
       "id": "refuse_gate",
       "label": "Refuser. Retourner au rivage encore un moment",
-      "outcome": { "text": "Tu tournes le dos à l'arche. Elle ne proteste pas — les pierres savent attendre. Le rivage te reprend, avec son ciel d'ardoise et ses monstres patients. Tu partiras quand tu l'auras décidé. C'est peut-être la première chose que ce Cauchemar t'aura apprise : même ici, surtout ici, on choisit.", "goto": "n1_choice_hub" }
+      "outcome": {
+        "text": "Tu tournes le dos à l'arche. Elle ne proteste pas — les pierres savent attendre. Le rivage te reprend, avec son ciel d'ardoise et ses monstres patients. Tu partiras quand tu l'auras décidé. C'est peut-être la première chose que ce Cauchemar t'aura apprise : même ici, surtout ici, on choisit.",
+        "goto": "n1_choice_hub"
+      }
     }
   ]
 }

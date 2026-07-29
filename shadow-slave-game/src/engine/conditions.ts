@@ -28,12 +28,22 @@ export function evaluate(condition: Condition, character: Character): boolean {
         op,
         condition.value,
       );
+    case 'aspectCategory':
+      return compare(character.aspect.category, op, condition.value);
     case 'flaw':
       return compare(
         character.flaw[(condition.key ?? 'id') as 'id' | 'name'],
         op,
         condition.value,
       );
+    case 'flawForbids': {
+      const forbidden = (character.flaw.forbids ?? []).includes(
+        condition.value as never,
+      );
+      return op === '!=' ? !forbidden : forbidden;
+    }
+    case 'mastery':
+      return compare(character.aspectMastery, op, condition.value);
     case 'rank':
       return compare(character.soulRank, op, condition.value);
     case 'fragments':
