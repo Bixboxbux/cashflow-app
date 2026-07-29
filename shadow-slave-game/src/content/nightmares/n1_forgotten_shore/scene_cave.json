@@ -1,0 +1,36 @@
+{
+  "id": "n1_cave",
+  "nightmare": "Le Rivage Oublié",
+  "title": "La roche creuse",
+  "body": "Le passage descend sous la falaise en pente douce, comme s'il avait été creusé pour quelqu'un de pressé mais de fragile. Le battement grossit à chaque pas — pas un son, tu le comprends maintenant, mais une pulsation dans la pierre elle-même, qui remonte par tes semelles, traverse tes os et s'accorde lentement à ton propre cœur. C'est cela le plus inquiétant : il ralentit pour t'attendre. Tu poses une main sur la paroi pour te guider et la retires aussitôt — la roche est tiède, exactement à la température d'une peau. L'obscurité ici n'est pas vide. Elle est occupée, habitée, pleine à ras bord de quelque chose qui se tient parfaitement immobile. Quelque part devant, une lueur pâle dessine le contour d'une salle, et de quelque chose de dressé au centre, trop droit pour être un rocher.",
+  "choices": [
+    {
+      "id": "read_rhythm",
+      "label": "T'arrêter et comprendre le rythme avant d'avancer",
+      "showConditions": [{ "kind": "stat", "key": "wits", "op": ">=", "value": 4 }],
+      "outcome": { "text": "Tu poses la main sur la paroi et tu comptes. Le battement n'est pas un cœur : c'est une marée. Quelque chose d'énorme dort sous ce rivage, et respire à l'échelle des siècles. La salle devant toi n'est qu'une antichambre — et la chose dressée au centre, une porte. Le savoir te traverse comme un frisson : tu viens de comprendre où mène ce Cauchemar.", "effects": { "stat": { "wits": 1 }, "setFlag": { "understood_heartbeat": true } }, "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "advance_dark",
+      "label": "Avancer dans le noir, une main sur la paroi",
+      "test": { "stat": "resolve", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Tu avances au rythme du battement, pas après pas, sans laisser le noir te raconter d'histoires. La salle s'ouvre devant toi — et la chose dressée au centre n'est pas un rocher.", "effects": { "stat": { "resolve": 1 } }, "goto": "n1_awakening_gate" },
+      "partial": { "text": "À mi-chemin, le noir se met à respirer contre ta nuque. Tu presses le pas, dignité oubliée, et débouches dans la salle le cœur en déroute.", "goto": "n1_awakening_gate" },
+      "failure": { "text": "Le noir te murmure des choses avec ta propre voix. Quand tu atteins la salle, tu trembles, et tu as laissé un peu de ton calme dans le passage.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "call_into_dark",
+      "label": "Appeler doucement dans l'obscurité",
+      "test": { "stat": "wits", "difficulty": 13, "partialMargin": 3 },
+      "success": { "text": "Ta voix roule dans le passage — et l'écho qui revient n'est pas le tien. Il est plus lent, plus grave, et il prononce ton nom mieux que toi. Tu sais désormais que ce lieu te connaît. Étrangement, cela te rassure.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "named_by_dark": true } }, "goto": "n1_awakening_gate" },
+      "partial": { "text": "L'écho revient déformé, faux, moqueur. Tu regrettes d'avoir parlé — mais au moins, rien n'a bougé.", "goto": "n1_awakening_gate" },
+      "failure": { "text": "Quelque chose répond. Pas un écho : une réponse. Et elle vient vers toi depuis le fond du passage, à contre-battement.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+    },
+    {
+      "id": "mark_and_return",
+      "label": "Marquer l'entrée d'une rayure et remonter au jour",
+      "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "devouring_curiosity" }],
+      "outcome": { "text": "Tu graves une croix dans la pierre tendre et tu remontes vers la lumière grise. Le battement continue sans toi. Tu reviendras — ou pas. C'est toi qui décides, et ça, ici, c'est un luxe.", "effects": { "setFlag": { "cave_marked": true } }, "goto": "n1_choice_hub" }
+    }
+  ]
+}

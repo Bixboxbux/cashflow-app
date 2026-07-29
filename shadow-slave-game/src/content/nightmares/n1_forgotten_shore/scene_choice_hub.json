@@ -1,8 +1,8 @@
 {
   "id": "n1_choice_hub",
   "nightmare": "Le Rivage Oublié",
-  "title": "La grève",
-  "body": "La marée se retire encore, comme si la mer elle-même refusait de toucher ce rivage. Derrière toi, la falaise ; devant, les flaques où la silhouette voûtée poursuit sa fouille patiente. Le froid te ronge les doigts, mais c'est la faim qui décidera pour toi si tu attends trop. Quelque part sous les galets, le sol vibre à un rythme lent — un battement, presque un cœur. Ce Cauchemar a une sortie. Ils en ont tous une. Encore faut-il survivre assez longtemps pour la trouver.",
+  "title": "Le carrefour des marées",
+  "body": "La marée se retire encore, comme si la mer refusait de toucher ce rivage. Quatre chemins s'offrent à toi, et aucun n'est sûr. Au sud, le Scavenger poursuit sa fouille patiente dans les flaques. Au nord, la falaise — et sous elle, une fissure d'où monte un battement sourd, régulier, presque un cœur. La paroi elle-même peut s'escalader, si tes doigts tiennent. Et à tes pieds, les flaques laissées par la marée luisent d'un éclat qui n'a rien à faire sous ce ciel sans soleil. Le Cauchemar a une sortie. Ils en ont tous une. Encore faut-il choisir par où la chercher.",
   "choices": [
     {
       "id": "hunt_scavenger",
@@ -10,30 +10,27 @@
       "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "cannot_kill" }],
       "enableConditions": [{ "kind": "flag", "key": "has_improvised_weapon", "op": "==", "value": true }],
       "test": { "stat": "vigor", "difficulty": 13, "partialMargin": 3 },
-      "success": { "text": "Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.", "effects": { "addFragments": 5, "setFlag": { "killed_scavenger": true } }, "goto": "n1_end_demo" },
-      "partial": { "text": "Tu frappes, la chose se débat — vous roulez dans les flaques. Elle finit immobile, mais ton épaule hurle.", "effects": { "addFragments": 5, "stat": { "vigor": -1 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_end_demo" },
+      "success": { "text": "Tu suis son circuit, tu attends l'angle mort, tu frappes. Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.", "effects": { "addFragments": 5, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
+      "partial": { "text": "Tu frappes trop tôt. La chose se débat, vous roulez dans les flaques — elle finit immobile, mais ton épaule hurle.", "effects": { "addFragments": 5, "stat": { "vigor": -1 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
       "failure": { "text": "Le fer glisse sur sa carapace. La chose se retourne, plus vive que sa lenteur ne le laissait croire.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
     },
     {
       "id": "follow_heartbeat",
-      "label": "Suivre le battement sourd sous les galets",
-      "test": { "stat": "wits", "difficulty": 11, "partialMargin": 3 },
-      "success": { "text": "Tu poses la paume au sol, fermes les yeux, comptes. Le battement vient du nord, sous la falaise — là où la roche est creuse.", "effects": { "stat": { "wits": 1 }, "setFlag": { "found_heartbeat_source": true } }, "goto": "n1_end_demo" },
-      "partial": { "text": "Le rythme se dérobe, se déplace. Tu sais seulement qu'il vient de la falaise. C'est déjà ça.", "effects": { "setFlag": { "found_heartbeat_source": false } }, "goto": "n1_end_demo" },
-      "failure": { "text": "Plus tu écoutes, plus le battement ressemble au tien. Tu perds le fil — et un peu de ton calme.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_end_demo" }
+      "label": "Descendre vers la fissure d'où monte le battement",
+      "outcome": { "text": "La fissure est plus large qu'elle n'en avait l'air — un passage, presque une porte. Le battement s'y engouffre et toi avec. L'obscurité sent la pierre mouillée et le sommeil.", "goto": "n1_cave" }
     },
     {
       "id": "climb_cliff",
       "label": "Escalader la falaise pour voir au-delà du rivage",
-      "test": { "stat": "finesse", "difficulty": 14, "partialMargin": 4 },
-      "success": { "text": "Tes doigts trouvent chaque prise comme s'ils la connaissaient. Du sommet : des dunes grises à perte de vue, et une tour brisée qui penche vers la mer.", "effects": { "setFlag": { "saw_broken_tower": true }, "stat": { "finesse": 1 } }, "goto": "n1_end_demo" },
-      "partial": { "text": "À mi-hauteur, la roche s'effrite. Tu redescends en te déchirant les paumes — mais tu as aperçu une tour brisée, au loin.", "effects": { "setFlag": { "saw_broken_tower": true }, "stat": { "vigor": -1 } }, "goto": "n1_end_demo" },
-      "failure": { "text": "La prise cède. Tu chutes sur les galets, le souffle coupé, et le bruit roule le long de la grève comme un appel.", "effects": { "stat": { "vigor": -1 }, "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+      "test": { "stat": "finesse", "difficulty": 13, "partialMargin": 4 },
+      "success": { "text": "Tes doigts trouvent chaque prise comme s'ils la connaissaient. Le vent du sommet te gifle — un vent enfin vivant.", "effects": { "stat": { "finesse": 1 } }, "goto": "n1_cliff_top" },
+      "partial": { "text": "À mi-hauteur, la roche s'effrite. Tu termines l'ascension en te déchirant les paumes, mais tu termines.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_cliff_top" },
+      "failure": { "text": "La prise cède. Tu chutes sur les galets, le souffle coupé — et le bruit roule le long de la grève comme un appel.", "effects": { "stat": { "vigor": -1 }, "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
     },
     {
-      "id": "wait_and_watch",
-      "label": "Ne rien faire. Observer, apprendre, durer",
-      "outcome": { "text": "Tu t'adosses à la falaise et tu regardes. Le Scavenger suit toujours le même circuit de flaques, dans le même ordre. Ici, même les monstres ont des habitudes — et les habitudes sont des failles.", "effects": { "stat": { "wits": 1 }, "setFlag": { "knows_scavenger_weakness": true } }, "goto": "n1_end_demo" }
+      "id": "wade_pools",
+      "label": "T'accroupir près des flaques qui luisent, et regarder",
+      "outcome": { "text": "Tu t'agenouilles au bord de la première flaque. L'eau y est plus profonde qu'aucune marée ne l'explique — et quelque chose, au fond, te regarde regarder.", "goto": "n1_tide_pools" }
     }
   ]
 }

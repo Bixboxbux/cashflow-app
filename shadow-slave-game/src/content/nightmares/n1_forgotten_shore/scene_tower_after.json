@@ -1,0 +1,27 @@
+{
+  "id": "n1_tower_after",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Le seuil de la tour",
+  "body": "Dehors, la lumière grise n'a pas changé — ici, elle ne change jamais, et tu commences à comprendre ce que cela ferait à un esprit d'y vivre des années : ce rivage n'use pas les corps, il use les horloges intérieures. Depuis le seuil de la tour, tu revois le chemin parcouru : les dunes qui ont déjà effacé tes traces, la falaise couchée sur son secret battant, et tout en bas, la ligne sombre de la grève où tout a commencé. L'arche de pierre noire t'attend au pied du versant nord. Tu ne saurais pas dire comment tu le sais, mais tu le sais : elle ne t'attendra pas éternellement, et chaque heure passée ici nourrit quelque chose qui n'est pas toi. Les Cauchemars ont une sortie. Encore faut-il avoir le courage de la prendre — et accepter de ne pas savoir ce qu'il y a de l'autre côté.",
+  "choices": [
+    {
+      "id": "tower_to_gate",
+      "label": "Marcher vers l'arche sans plus te retourner",
+      "outcome": { "text": "Le sable efface tes pas à mesure. Quand tu atteins le pied de la falaise, l'arche de pierre noire se dresse devant toi — et de près, elle bat, elle aussi, au rythme du cœur enterré.", "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "tower_to_hub",
+      "label": "Redescendre d'abord vers la grève, vérifier ce que tu y as laissé",
+      "outcome": { "text": "Tu reprends le chemin de la grève. Le carrefour des marées t'accueille comme si tu n'étais jamais parti — et c'est peut-être ça, le plus inquiétant.", "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "tower_search_again",
+      "label": "Retourner fouiller la tour, il doit rester quelque chose",
+      "showConditions": [{ "kind": "flag", "key": "tower_searched_twice", "op": "!=", "value": true }],
+      "test": { "stat": "wits", "difficulty": 13, "partialMargin": 3 },
+      "success": { "text": "Sous une dalle descellée de l'escalier, une fiole de verre épais, scellée à la cire, où dort un liquide clair. Quelqu'un l'a cachée là pour quelqu'un d'autre. Ce quelqu'un d'autre, ce sera toi.", "effects": { "setFlag": { "has_sealed_vial": true, "tower_searched_twice": true } }, "goto": "n1_tower_after" },
+      "partial": { "text": "Rien que de la poussière, des niches vides et le regard peint des silhouettes. La tour a donné ce qu'elle avait à donner.", "effects": { "setFlag": { "tower_searched_twice": true } }, "goto": "n1_tower_after" },
+      "failure": { "text": "En soulevant une dalle, tu réveilles un nid de choses pâles et véloces qui détalent sur tes bras. Elles ne mordent pas. Tu aurais préféré qu'elles mordent plutôt que ce contact.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "tower_searched_twice": true } }, "goto": "n1_tower_after" }
+    }
+  ]
+}

@@ -78,6 +78,7 @@ export interface Effect {
   addMemory?: Memory;
   unlockAbility?: string;
   rankUp?: boolean;
+  awaken?: boolean; // déclenche l'Éveil : tirage Aspect + Flaw (fin du 1er Cauchemar)
 }
 
 export interface Outcome {

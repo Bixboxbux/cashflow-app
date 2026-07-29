@@ -1,0 +1,27 @@
+{
+  "id": "n1_tide_pools_after",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Entre les flaques",
+  "body": "Tu te redresses au milieu du champ de flaques, les genoux raides d'être resté accroupi trop longtemps. Le jour gris n'a pas bougé d'un pouce — le temps, ici, ne passe pas : il attend, accoudé quelque part au-dessus du ciel d'ardoise, et il te regarde faire tes petites découvertes avec la patience de ce qui ne meurt pas. Au nord, la masse sombre de la falaise barre l'horizon, et tu sais maintenant, d'une manière ou d'une autre, que c'est là-bas que tout converge : le battement, les reflets, et cette arche de pierre noire que les flaques montrent du doigt à leur façon silencieuse. Le Scavenger, lui, continue sa ronde au sud, flaque après flaque, dans le même ordre exactement, indifférent à tout ce que tu as appris. Le monde des Cauchemars ne s'intéresse pas à toi. C'est peut-être ta meilleure chance.",
+  "choices": [
+    {
+      "id": "pools_to_gate",
+      "label": "Rejoindre le pied de la falaise nord, et l'arche",
+      "outcome": { "text": "Tu longes les flaques en direction de la falaise. À mesure que tu approches, le battement sous tes pieds gagne en profondeur — et l'arche de pierre noire finit par se détacher de la roche, exactement là où les reflets la promettaient.", "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "pools_to_hub",
+      "label": "Revenir au carrefour des marées",
+      "outcome": { "text": "Tu rebrousses chemin vers la grève. Les flaques te suivent du regard — c'est absurde, et pourtant tu presses le pas.", "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "pools_watch_thing",
+      "label": "Attendre le retour de la chose qui nage entre les étoiles",
+      "showConditions": [{ "kind": "flag", "key": "marked_by_reflection", "op": "==", "value": true }],
+      "test": { "stat": "wits", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Elle repasse — et cette fois, la trace argentée de ta paume se met à luire à son passage, comme un métal qui reconnaît son aimant. La chose ralentit. Te cherche. Ne te trouve pas. La marque, elle, a retenu quelque chose : un chemin, une direction, un nom que tu ne sais pas encore lire.", "effects": { "stat": { "wits": 1 }, "setFlag": { "reflection_resonance": true } }, "goto": "n1_tide_pools_after" },
+      "partial": { "text": "Elle repasse, lointaine, indifférente. Ta paume tiédit à peine. Pas cette fois.", "goto": "n1_tide_pools_after" },
+      "failure": { "text": "Tu attends longtemps. Trop longtemps. Quand tu détaches enfin les yeux du reflet, tes jambes sont gourdes et le froid t'a mangé les épaules.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_tide_pools_after" }
+    }
+  ]
+}

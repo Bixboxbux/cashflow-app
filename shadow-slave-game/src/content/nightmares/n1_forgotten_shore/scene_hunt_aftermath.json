@@ -1,0 +1,29 @@
+{
+  "id": "n1_hunt_aftermath",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Première mise à mort",
+  "body": "La chose gît dans la flaque, membres repliés comme une main morte. Tu restes debout au-dessus d'elle plus longtemps que nécessaire, à attendre le remords, la nausée, n'importe quoi — et ce qui vient à la place, c'est cette chaleur qui t'a traversé et qui s'est déposée quelque part sous ton sternum. Un éclat minuscule, dense, qui pèse plus que son poids et tire doucement vers le bas, comme une ancre neuve. Voilà donc ce qu'on gagne, ici : on tue, et le Cauchemar vous paie en essence. Tu ne sais pas encore si ce marché te répugne ou s'il te rassure, et c'est précisément cette hésitation qui t'inquiète. Le sang noir de la créature fume légèrement au contact de l'air. Plus haut sur la grève, la falaise attend toujours, et le battement sourd n'a pas cessé. Il aurait même, te semble-t-il, légèrement accéléré.",
+  "choices": [
+    {
+      "id": "examine_corpse",
+      "label": "Fouiller la dépouille malgré l'odeur",
+      "test": { "stat": "wits", "difficulty": 11, "partialMargin": 3 },
+      "success": { "text": "Sous la carapace, une poche membraneuse pleine d'un liquide pâle qui luit faiblement. Tu ne sais pas ce que c'est. Tu sais que ça vaut quelque chose.", "effects": { "setFlag": { "has_scavenger_gland": true }, "stat": { "wits": 1 } }, "goto": "n1_awakening_gate" },
+      "partial": { "text": "Tu écartes la carapace, mais le sang noir te brûle les doigts. Tu récupères une poche membraneuse — au prix de deux phalanges à vif.", "effects": { "setFlag": { "has_scavenger_gland": true }, "stat": { "vigor": -1 } }, "goto": "n1_awakening_gate" },
+      "failure": { "text": "La dépouille se contracte d'un dernier réflexe et son sang t'éclabousse. Tu recules en jurant, les mains en feu, sans rien avoir gagné.", "effects": { "stat": { "vigor": -1 } }, "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "taste_essence",
+      "label": "Fermer les yeux et chercher d'où venait cette chaleur",
+      "test": { "stat": "resolve", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Tu la trouves : une braise sous le sternum, qui répond quand tu la regardes. Ce n'est pas encore un noyau. C'est une promesse de noyau.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "essence_attuned": true } }, "goto": "n1_awakening_gate" },
+      "partial": { "text": "La chaleur se dérobe quand tu l'approches, comme un rêve qu'on essaie de raconter. Mais tu sais qu'elle est là. C'est un début.", "goto": "n1_awakening_gate" },
+      "failure": { "text": "Tu plonges en toi et tu ne trouves que le froid, et le visage sans yeux de la chose que tu viens de tuer. Tu rouvres les yeux très vite.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "leave_quickly",
+      "label": "T'éloigner avant que l'odeur du sang n'attire autre chose",
+      "outcome": { "text": "Tu as raison de partir : derrière toi, déjà, quelque chose de plus grand que le Scavenger vient renifler la flaque noire. Tu ne te retournes pas pour voir quoi.", "effects": { "stat": { "wits": 1 } }, "goto": "n1_awakening_gate" }
+    }
+  ]
+}

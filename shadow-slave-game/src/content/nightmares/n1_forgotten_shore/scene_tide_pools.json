@@ -1,0 +1,39 @@
+{
+  "id": "n1_tide_pools",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Les flaques qui regardent",
+  "body": "La flaque est profonde comme un puits, et l'eau y est d'une netteté impossible — pas une ride, pas une poussière, pas même ton propre reflet, et c'est son absence qui te fait reculer d'un demi-pas. Au fond, tu ne vois pas des galets : tu vois un ciel. Un autre ciel, nocturne celui-là, criblé d'étoiles inconnues qui n'appartiennent à aucune carte, disposées avec le soin patient d'une écriture. Et entre les étoiles, une arche de pierre noire, minuscule, renversée, familière — tu mettrais ta main au feu qu'elle existe quelque part sur ce rivage, identique à un détail près : celle du reflet est ouverte. Quelque chose traverse lentement le champ des étoiles, comme un poisson traverse un étang. Quand son ombre passe sur l'arche du reflet, le battement sous la grève marque un temps d'arrêt. Puis reprend.",
+  "choices": [
+    {
+      "id": "touch_water",
+      "label": "Plonger la main dans le reflet",
+      "test": { "stat": "resolve", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "L'eau est glacée, puis chaude, puis absente. Un instant, ta main est ailleurs — sous d'autres étoiles — et quand tu la retires, une trace argentée court sur ta paume comme du givre. Elle ne part pas. Tu as l'étrange certitude qu'elle t'ouvrira une porte, un jour.", "effects": { "setFlag": { "marked_by_reflection": true }, "stat": { "resolve": 1 } }, "goto": "n1_tide_pools_after" },
+      "partial": { "text": "Tes doigts frôlent la surface — et le ciel du fond se ride, se brouille, disparaît. Quand l'eau se calme, il n'y a plus que des galets. La flaque a refermé son secret.", "goto": "n1_tide_pools_after" },
+      "failure": { "text": "Au contact de l'eau, QUELQUE CHOSE au fond se retourne d'un coup pour te regarder. Tu arraches ta main comme si elle brûlait. La flaque, elle, se contente de redevenir une flaque.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "angered_reflection": true } }, "goto": "n1_tide_pools_after" }
+    },
+    {
+      "id": "map_pools",
+      "label": "Comparer les flaques une à une, chercher le motif",
+      "test": { "stat": "wits", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Chaque flaque montre le même ciel sous un angle différent — comme des fenêtres autour d'une même pièce. En les recoupant, tu situes l'arche du reflet : elle correspond, trait pour trait, au pied de la falaise nord. La sortie existe. Tu sais où elle est.", "effects": { "stat": { "wits": 1 }, "setFlag": { "mapped_the_pools": true } }, "goto": "n1_tide_pools_after" },
+      "partial": { "text": "Les reflets se recoupent, mais le motif t'échappe — sauf un détail : toutes les flaques, sans exception, penchent leur ciel vers la falaise nord.", "effects": { "setFlag": { "mapped_the_pools": false } }, "goto": "n1_tide_pools_after" },
+      "failure": { "text": "À force de passer de flaque en flaque, tu ne sais plus lequel des deux ciels est le tien. Tu fermes les yeux longtemps avant de retrouver le sens du haut et du bas.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_tide_pools_after" }
+    },
+    {
+      "id": "drink_pool",
+      "label": "Boire — tu n'as rien bu depuis ton réveil",
+      "test": { "stat": "vigor", "difficulty": 10, "partialMargin": 3 },
+      "success": { "text": "L'eau a un goût d'orage et de fer. Elle descend comme une gorgée d'hiver — et la fatigue recule d'un coup, chassée par quelque chose de plus ancien que la soif.", "effects": { "stat": { "vigor": 1 }, "setFlag": { "drank_from_pool": true } }, "goto": "n1_tide_pools_after" },
+      "partial": { "text": "L'eau est buvable, à peine. Ton estomac proteste, puis capitule. Ce n'était sans doute pas la meilleure idée du jour, ni la pire.", "effects": { "setFlag": { "drank_from_pool": true } }, "goto": "n1_tide_pools_after" },
+      "failure": { "text": "À la deuxième gorgée, le goût tourne au sel et à la cendre. Tu recraches, plié en deux, pendant que la flaque — tu le jurerais — te regarde faire avec intérêt.", "effects": { "stat": { "vigor": -1 }, "setFlag": { "drank_from_pool": true } }, "goto": "n1_tide_pools_after" },
+      "showConditions": [{ "kind": "flag", "key": "drank_from_pool", "op": "!=", "value": true }]
+    },
+    {
+      "id": "leave_pools",
+      "label": "Reculer sans toucher à rien : certaines portes se regardent",
+      "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "devouring_curiosity" }],
+      "outcome": { "text": "Tu te relèves sans un geste de plus. Le ciel du fond continue sa nuit sans toi — et tu emportes au moins ceci : savoir qu'une chose pareille existe, et t'en être approché sans qu'elle t'ait rien pris.", "effects": { "stat": { "wits": 1 } }, "goto": "n1_choice_hub" }
+    }
+  ]
+}

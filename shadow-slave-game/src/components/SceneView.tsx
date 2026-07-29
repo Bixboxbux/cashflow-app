@@ -8,6 +8,7 @@ import { evaluateAll } from '@/engine/conditions';
 import { getScene } from '@/content/scenes';
 import { useGameStore } from '@/store/gameStore';
 import { Hud } from './Hud';
+import { CreationView } from './CreationView';
 
 const RESULT_LABELS: Record<Resolution['kind'], string> = {
   success: 'Réussite',
@@ -50,6 +51,7 @@ export function SceneView() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  const started = useGameStore((s) => s.started);
   const character = useGameStore((s) => s.character);
   const currentSceneId = useGameStore((s) => s.currentSceneId);
   const lastResolution = useGameStore((s) => s.lastResolution);
@@ -63,6 +65,10 @@ export function SceneView() {
         <p className="text-muted">Le Cauchemar se referme sur toi…</p>
       </main>
     );
+  }
+
+  if (!started) {
+    return <CreationView />;
   }
 
   const scene = getScene(currentSceneId);
@@ -102,6 +108,31 @@ export function SceneView() {
             </p>
           )}
           <p className="prose-scene text-foreground">{lastResolution.outcome.text}</p>
+          {lastResolution.awakening && (
+            <div
+              className="rounded-lg border border-accent bg-surface px-4 py-3"
+              aria-label="Révélation de l'Éveil"
+            >
+              <p className="text-xs uppercase tracking-[0.25em] text-muted">
+                L&apos;Éveil
+              </p>
+              <p className="mt-2 text-foreground">
+                Ton don — Aspect :{' '}
+                <span className="font-semibold text-accent">
+                  {lastResolution.awakening.aspectName}
+                </span>
+              </p>
+              <p className="mt-1 text-foreground">
+                Son prix — Flaw :{' '}
+                <span className="font-semibold text-danger">
+                  {lastResolution.awakening.flawName}
+                </span>
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                {lastResolution.awakening.flawDescription}
+              </p>
+            </div>
+          )}
           {deltas.length > 0 && (
             <ul className="flex flex-wrap gap-2 text-sm" aria-label="Changements">
               {deltas.map((d) => (
@@ -168,7 +199,7 @@ export function SceneView() {
                 onClick={resetGame}
                 className="min-h-[44px] w-full rounded-lg bg-accent-deep px-6 py-3.5 text-lg font-medium text-foreground transition-colors hover:bg-accent-deep/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
               >
-                Recommencer le Cauchemar
+                Nouvelle partie — un autre Éveil t&apos;attend
               </button>
               <Link
                 href="/"

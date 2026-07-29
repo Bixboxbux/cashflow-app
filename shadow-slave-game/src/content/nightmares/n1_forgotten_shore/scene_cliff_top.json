@@ -1,0 +1,32 @@
+{
+  "id": "n1_cliff_top",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Le sommet",
+  "body": "Le vent du sommet a un goût de poussière ancienne. En contrebas, le rivage s'étire à perte de vue — galets noirs, flaques luisantes, et la mer immobile comme du verre fondu. Vers l'intérieur des terres : des dunes grises, et une tour brisée qui penche vers la mer, comme si elle s'était arrêtée en pleine chute. Mais c'est au pied de la falaise nord que ton regard accroche : une arche de pierre noire, encastrée dans la roche, qui n'était pas visible d'en bas. Elle ne mène nulle part. Elle est fermée. Et pourtant, quelque chose en toi la reconnaît.",
+  "choices": [
+    {
+      "id": "go_tower",
+      "label": "Traverser les dunes jusqu'à la tour brisée",
+      "outcome": { "text": "Les dunes crissent sous tes pas comme du verre pilé. La tour grandit lentement devant toi, et plus elle grandit, plus son silence pèse.", "effects": { "setFlag": { "saw_broken_tower": true } }, "goto": "n1_tower" }
+    },
+    {
+      "id": "go_gate",
+      "label": "Descendre droit vers l'arche de pierre noire",
+      "outcome": { "text": "La descente par le versant nord est plus douce que l'ascension. L'arche t'attend en bas, patiente comme seules les pierres savent l'être.", "effects": { "setFlag": { "saw_gate_from_above": true } }, "goto": "n1_awakening_gate" }
+    },
+    {
+      "id": "rest_ledge",
+      "label": "T'accorder une heure de repos sur une corniche abritée",
+      "showConditions": [{ "kind": "flag", "key": "rested_on_cliff", "op": "!=", "value": true }],
+      "test": { "stat": "resolve", "difficulty": 10, "partialMargin": 3 },
+      "success": { "text": "Tu ne dors pas — pas ici — mais tu laisses ton corps se réparer, dos à la pierre, yeux sur l'horizon. Quand tu te relèves, la douleur a reculé d'un pas. En bas, la tour et l'arche n'ont pas bougé. Elles t'attendent.", "effects": { "stat": { "vigor": 1 }, "setFlag": { "rested_on_cliff": true } }, "goto": "n1_cliff_top" },
+      "partial": { "text": "Le repos vient par bribes, coupé de sursauts. C'est mieux que rien, à peine. Il est temps de choisir un chemin.", "effects": { "setFlag": { "rested_on_cliff": true } }, "goto": "n1_cliff_top" },
+      "failure": { "text": "À l'instant où tu fermes les yeux, le Cauchemar en profite : des images que tu ne veux pas garder, et un réveil en sueur froide. Ici, même le repos se mérite.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "rested_on_cliff": true } }, "goto": "n1_cliff_top" }
+    },
+    {
+      "id": "descend_back",
+      "label": "Redescendre vers la grève, là où tout se rejoint",
+      "outcome": { "text": "Tu reprends la descente vers le carrefour des marées, la tête pleine de ce que tu as vu d'en haut. Au moins, maintenant, tu sais où tu es. À peu près.", "goto": "n1_choice_hub" }
+    }
+  ]
+}
