@@ -1,0 +1,33 @@
+{
+  "id": "n1_arrival",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Marée basse",
+  "body": "Tu te réveilles sur une grève de galets noirs, le ciel couleur d'ardoise pesant sur la mer immobile. Le sel te brûle une entaille que tu ne te souviens pas d'avoir reçue. Au loin, une silhouette voûtée fouille les flaques — trop lente pour être vivante, trop régulière pour être morte. Ton Aspect frémit dans ta poitrine, à peine éveillé, comme un mot sur le bout de la langue. Tu n'as pas d'arme. Tu n'as que le froid, la douleur, et ce silence qui écoute.",
+  "choices": [
+    {
+      "id": "approach_quiet",
+      "label": "T'approcher sans un bruit pour observer la créature",
+      "test": { "stat": "finesse", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Tu glisses entre les rochers. La chose est un Scavenger Dormant, aveugle, qui ne t'a pas senti. Tu notes ses angles morts.", "effects": { "setFlag": { "knows_scavenger_weakness": true }, "stat": { "wits": 1 } }, "goto": "n1_choice_hub" },
+      "partial": { "text": "Un galet roule. La créature se fige, puis reprend. Tu t'es trahi à moitié.", "effects": { "setFlag": { "scavenger_alert": 1 } }, "goto": "n1_choice_hub" },
+      "failure": { "text": "Le galet claque comme un os brisé. La chose tourne vers toi une face sans yeux — et se met à ramper, vite.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
+    },
+    {
+      "id": "call_aspect",
+      "label": "Forcer ton Aspect à répondre, maintenant",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "shadow" }],
+      "outcome": { "text": "Tu tires sur le fil noir en toi. Il te répond par une douleur aveuglante — l'Aspect n'est pas prêt, et il te le fait payer.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "forced_aspect_early": true } }, "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "cannot_kill_hesitate",
+      "label": "Reculer : tu ne peux te résoudre à guetter une proie",
+      "showConditions": [{ "kind": "flaw", "key": "id", "op": "==", "value": "cannot_kill" }],
+      "outcome": { "text": "Quelque chose en toi se refuse à la traque. Tu recules — et la marée efface tes traces autant que ta résolution.", "effects": { "setFlag": { "flaw_triggered": true }, "stat": { "resolve": -1 } }, "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "search_shore",
+      "label": "Ignorer la créature et fouiller la grève pour une arme",
+      "outcome": { "text": "Entre deux rochers, une tige de fer rouillée. Ce n'est pas une Memory, mais ça tient dans la main.", "effects": { "setFlag": { "has_improvised_weapon": true } }, "goto": "n1_choice_hub" }
+    }
+  ]
+}

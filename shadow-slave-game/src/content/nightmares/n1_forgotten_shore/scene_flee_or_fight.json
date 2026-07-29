@@ -1,0 +1,34 @@
+{
+  "id": "n1_flee_or_fight",
+  "nightmare": "Le Rivage Oublié",
+  "title": "La chose qui rampe",
+  "body": "Elle vient. Pas vite comme un animal — vite comme une chute, comme quelque chose qui aurait toujours été en train de tomber vers toi. Sa face sans yeux est lisse, patiente, et ses membres trop nombreux claquent sur les galets à un rythme qui ne ressemble à rien de vivant. Ton corps décide avant toi : cours, frappe, ou fige-toi. Le Cauchemar, lui, se contente de regarder. Il a tout son temps. Pas toi.",
+  "choices": [
+    {
+      "id": "flee_rocks",
+      "label": "Fuir vers les rochers et te faufiler hors de portée",
+      "test": { "stat": "finesse", "difficulty": 11, "partialMargin": 3 },
+      "success": { "text": "Tu plonges entre deux blocs, roules, ressors de l'autre côté. La chose racle la pierre derrière toi, trop large pour suivre. Tu respires.", "effects": { "setFlag": { "scavenger_alert": 0 } }, "goto": "n1_choice_hub" },
+      "partial": { "text": "Tu t'arraches à sa trajectoire de justesse — une griffe te laboure le mollet. Mais tu es passé.", "effects": { "stat": { "vigor": -1 }, "setFlag": { "scavenger_alert": 0 } }, "goto": "n1_choice_hub" },
+      "failure": { "text": "Ton pied glisse sur le varech. La chose est sur toi — tu ne dois la vie qu'à un réflexe désespéré, et tu la paies cher.", "effects": { "stat": { "vigor": -2 } }, "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "fight_back",
+      "label": "Planter la tige de fer dans sa face aveugle",
+      "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "cannot_kill" }],
+      "enableConditions": [{ "kind": "flag", "key": "has_improvised_weapon", "op": "==", "value": true }],
+      "test": { "stat": "vigor", "difficulty": 12, "partialMargin": 3 },
+      "success": { "text": "Le fer s'enfonce jusqu'à la garde improvisée. La chose tremble, s'affaisse — et quelque chose d'invisible te traverse, chaud comme une gorgée d'alcool. Ton premier éclat d'essence.", "effects": { "addFragments": 5, "setFlag": { "killed_scavenger": true } }, "goto": "n1_end_demo" },
+      "partial": { "text": "Tu frappes au jugé. La chose recule en sifflant, blessée, et disparaît entre les rochers. Vivante. Toi aussi. Match nul.", "effects": { "setFlag": { "scavenger_alert": 0, "scavenger_wounded": true } }, "goto": "n1_choice_hub" },
+      "failure": { "text": "La tige ripe et t'échappe des mains. Tu détales sans gloire, poursuivi par le claquement des membres sur la pierre.", "effects": { "stat": { "resolve": -1 }, "setFlag": { "has_improvised_weapon": false } }, "goto": "n1_choice_hub" }
+    },
+    {
+      "id": "stand_still",
+      "label": "Ne plus bouger du tout, et parier qu'elle chasse au son",
+      "test": { "stat": "resolve", "difficulty": 13, "partialMargin": 3 },
+      "success": { "text": "Chaque muscle te hurle de fuir. Tu n'écoutes pas. La chose passe si près que son odeur de marée morte te remplit la gorge — puis s'éloigne. Tu avais raison.", "effects": { "stat": { "resolve": 1, "wits": 1 }, "setFlag": { "scavenger_alert": 0, "knows_scavenger_weakness": true } }, "goto": "n1_choice_hub" },
+      "partial": { "text": "Tu tiens — presque. Un tremblement te trahit au dernier instant et tu dois bondir en arrière. Mais la chose, déroutée, abandonne.", "effects": { "setFlag": { "scavenger_alert": 0 } }, "goto": "n1_choice_hub" },
+      "failure": { "text": "Ton courage se brise d'un coup, comme une vitre. Tu cours, elle suit, et le rivage entier semble se pencher pour te regarder fuir.", "effects": { "stat": { "resolve": -1, "vigor": -1 } }, "goto": "n1_choice_hub" }
+    }
+  ]
+}
