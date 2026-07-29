@@ -1,0 +1,48 @@
+{
+  "id": "n1_first_night",
+  "nightmare": "Le Rivage Oublié",
+  "title": "Première nuit d'Éveillé",
+  "body": "Tu rouvres les yeux sur le monde réel — ta chambre, ton plafond, la rumeur ordinaire de la ville qui ne sait rien. Le réveil indique une heure parfaitement banale. Tes draps sentent le sommeil, pas le sel. Et pourtant, sous ton sternum, le don veille : tu le sens respirer à ton rythme, curieux du monde, curieux de toi. Les anciens Éveillés disent qu'un Aspect n'est pas un outil mais un partenaire — qu'il récompense l'inventivité et méprise la routine. La nuit est longue, la chambre est calme, et personne ne regarde. C'est peut-être le moment d'apprendre qui tu es devenu, une petite expérience à la fois.",
+  "choices": [
+    {
+      "id": "night_journal",
+      "label": "Tout noter : la grève, la voix, chaque détail avant qu'il ne s'efface",
+      "outcome": { "text": "Tu écris jusqu'à l'aube, et l'encre fixe ce que la mémoire aurait lissé : le circuit exact du Scavenger, le mot gravé dans l'arche, le goût de l'eau des flaques. Un jour, ces notes vaudront plus cher que des armes.", "effects": { "stat": { "wits": 1 }, "setFlag": { "kept_journal": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_sleep",
+      "label": "Ne rien tenter. Dormir — vraiment dormir, sans Cauchemar",
+      "outcome": { "text": "Tu tournes le dos au don, à la nuit, à tout. Sommeil noir, sans rêves, mérité. Au matin, ton corps te remercie — et le don, patient, n'a pas bougé. Il sait que vous avez le temps.", "effects": { "stat": { "vigor": 1 }, "setFlag": { "chose_rest": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_shadow",
+      "label": "Envoyer ton ombre glisser sous la porte, explorer le couloir à ta place",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "shadow" }],
+      "outcome": { "text": "Tu t'assois dos au mur et tu la laisses filer. Ton ombre s'aplatit, passe sous la porte comme une eau noire — et te revient avec des choses que tu n'as pas vues mais que tu SAIS : le voisin qui ne dort pas, la minuterie grillée, les huit pas du couloir. Voir sans yeux. Marcher sans corps. Les possibilités te donnent le vertige.", "effects": { "aspectMastery": 15, "setFlag": { "shadow_scouted": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_mirror",
+      "label": "Incliner deux miroirs face à face et regarder dans le tunnel qu'ils creusent",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "mirror" }],
+      "outcome": { "text": "Entre le miroir de poche et celui de l'armoire, le tunnel de reflets s'enfonce à l'infini — et au douzième reflet, l'image cesse d'être ta chambre. Tu y vois la rue sous un autre angle, le toit d'en face, l'arrière-cour fermée à clef. Chaque surface polie est une fenêtre, comprends-tu, et la ville en est couverte. Qui a besoin d'yeux partout quand le monde entier accepte de se refléter ?", "effects": { "aspectMastery": 15, "setFlag": { "mirror_tunnel": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_ash",
+      "label": "Souffler la bougie, puis la faire renaître de sa propre cendre",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "ash" }],
+      "outcome": { "text": "La flamme meurt sous ton souffle — et tu retiens la chaleur au creux de ta paume, comme on retient une note de musique. Puis tu la rends à la mèche carbonisée, qui reprend feu à l'envers, cendre d'abord, flamme ensuite. Éteindre n'est donc pas détruire : c'est mettre de côté. Tu penses aux incendies, aux fièvres, aux colères — à tout ce qui brûle et que tu pourrais mettre de côté.", "effects": { "aspectMastery": 15, "setFlag": { "ash_relit": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_thorn",
+      "label": "Offrir une goutte de sang à la plante morte sur le rebord de la fenêtre",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "thorn" }],
+      "outcome": { "text": "Le pot n'était plus qu'une tige grise. Ta goutte de sang tombe sur la terre sèche — et la plante boit, se redresse, verdit, pousse une vrille qui s'enroule autour de ton doigt comme une poignée de main. Tu comprends en un éclair ce que ça promet : des lianes-échelles, des racines qui ouvrent les serrures des murs, une haie qui se souvient de ton sang et n'obéit qu'à lui.", "effects": { "aspectMastery": 15, "setFlag": { "thorn_garden": true } }, "goto": "n1_end_demo" }
+    },
+    {
+      "id": "night_lantern",
+      "label": "Éteindre toutes les lampes et demander à ta lueur de retrouver ce que tu as perdu",
+      "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "lantern" }],
+      "outcome": { "text": "Dans le noir complet, tu penses très fort à la clef égarée depuis des mois — et ta lueur se lève de ta paume, traverse la chambre, se pose sur la plinthe disjointe où la clef dormait. Elle ne montre pas ce qui est : elle montre ce qui compte. Tu songes aux carrefours des Cauchemars, aux mensonges, aux chemins piégés — et à cette petite lumière qui, toujours, saura lequel est le vrai.", "effects": { "aspectMastery": 15, "setFlag": { "lantern_found_key": true } }, "goto": "n1_end_demo" }
+    }
+  ]
+}

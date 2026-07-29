@@ -14,6 +14,7 @@ import sceneTidePools from './scene_tide_pools.json';
 import sceneTidePoolsAfter from './scene_tide_pools_after.json';
 import sceneAwakeningGate from './scene_awakening_gate.json';
 import sceneAwakening from './scene_awakening.json';
+import sceneFirstNight from './scene_first_night.json';
 import sceneEndDemo from './scene_end_demo.json';
 
 export const forgottenShoreScenes: Scene[] = [
@@ -29,6 +30,7 @@ export const forgottenShoreScenes: Scene[] = [
   sceneTidePoolsAfter,
   sceneAwakeningGate,
   sceneAwakening,
+  sceneFirstNight,
   sceneEndDemo,
 ] as Scene[];
 

@@ -6,7 +6,7 @@ import type { Effect } from '@/types/game';
 import type { Resolution } from '@/engine/resolve';
 import { evaluateAll } from '@/engine/conditions';
 import { getScene } from '@/content/scenes';
-import { useGameStore } from '@/store/gameStore';
+import { useGameStore, type GameResolution } from '@/store/gameStore';
 import { Hud } from './Hud';
 import { CreationView } from './CreationView';
 
@@ -31,17 +31,26 @@ const STAT_LABELS: Record<string, string> = {
   resolve: 'Volonté',
 };
 
-function describeDeltas(effects: Effect | undefined): string[] {
-  if (!effects) return [];
+function describeDeltas(resolution: GameResolution): string[] {
+  const effects: Effect | undefined = resolution.appliedEffects ?? resolution.outcome.effects;
   const deltas: string[] = [];
-  if (effects.stat) {
+  if (effects?.stat) {
     for (const [key, value] of Object.entries(effects.stat)) {
       if (value) deltas.push(`${value > 0 ? '+' : ''}${value} ${STAT_LABELS[key] ?? key}`);
     }
   }
-  if (effects.addFragments) deltas.push(`+${effects.addFragments} Fragments`);
-  if (effects.addMemory) deltas.push(`Memory : ${effects.addMemory.name}`);
-  if (effects.unlockAbility) deltas.push(`Ability : ${effects.unlockAbility}`);
+  if ((resolution.fragmentsGained ?? 0) > 0) {
+    deltas.push(`+${resolution.fragmentsGained} Fragments`);
+  } else if (resolution.killBelowRank) {
+    deltas.push('+0 Fragment — créature de rang inférieur au tien');
+  }
+  if (effects?.aspectMastery) deltas.push(`+${effects.aspectMastery} Maîtrise de l'Aspect`);
+  if (effects?.addMemory) deltas.push(`Memory : ${effects.addMemory.name}`);
+  if (effects?.unlockAbility) deltas.push(`Ability : ${effects.unlockAbility}`);
+  if (resolution.rankChanged) {
+    deltas.push(`Palier franchi — Âme : ${resolution.rankChanged.from} → ${resolution.rankChanged.to}`);
+  }
+  if (resolution.newAbility) deltas.push(`Ability révélée : ${resolution.newAbility}`);
   return deltas;
 }
 
@@ -86,7 +95,7 @@ export function SceneView() {
     );
   }
 
-  const deltas = lastResolution ? describeDeltas(lastResolution.outcome.effects) : [];
+  const deltas = lastResolution ? describeDeltas(lastResolution) : [];
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-4 pb-10">
@@ -122,15 +131,35 @@ export function SceneView() {
                   {lastResolution.awakening.aspectName}
                 </span>
               </p>
-              <p className="mt-1 text-foreground">
+              <p className="mt-1 text-sm italic text-muted">
+                {lastResolution.awakening.aspectDescriptor}
+              </p>
+              {lastResolution.awakening.ability && (
+                <p className="mt-1 text-sm text-foreground">
+                  ✦ {lastResolution.awakening.ability}
+                </p>
+              )}
+              <p className="mt-3 text-foreground">
                 Son prix — Flaw :{' '}
                 <span className="font-semibold text-danger">
                   {lastResolution.awakening.flawName}
                 </span>
               </p>
-              <p className="mt-2 text-sm text-muted">
+              <p className="mt-1 text-sm text-muted">
                 {lastResolution.awakening.flawDescription}
               </p>
+              {lastResolution.awakening.memories.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-xs uppercase tracking-[0.25em] text-muted">
+                    Butin du Cauchemar
+                  </p>
+                  <ul className="mt-1 text-sm text-foreground">
+                    {lastResolution.awakening.memories.map((memory) => (
+                      <li key={memory.id}>◆ {memory.name}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
           {deltas.length > 0 && (

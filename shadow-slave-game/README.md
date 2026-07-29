@@ -41,6 +41,6 @@ réseau).
 | 1 | Moteur + une scène jouable | ✅ |
 | 2 | Tests chiffrés (d20) + conditions | ✅ |
 | 3 | Création de perso + Éveil (Aspect/Flaw) | ✅ |
-| 4 | Progression canon (Fragments, rangs, Memories) | ⏳ |
+| 4 | Progression canon (Fragments, rangs, Memories) | ✅ |
 | 5 | Premier Cauchemar complet (15-25 scènes) | ⏳ |
 | 6 | Déploiement Vercel | ⏳ |

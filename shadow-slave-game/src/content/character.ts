@@ -67,6 +67,7 @@ export function createCharacter(name: string, originId: string): Character {
     stats,
     fragments: 0,
     soulCoreSaturation: 0,
+    aspectMastery: 0,
     memories: [],
     flags: { origin: origin.id },
   };

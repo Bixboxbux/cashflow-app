@@ -7,54 +7,54 @@
     {
       "id": "answer_truth",
       "label": "Répondre la vérité, toute la vérité",
-      "outcome": { "text": "Tu dis tout : la peur, le froid, la tige de fer, les flaques qui regardent. La voix écoute jusqu'au bout — et pour la première fois, tu la sens sourire. « Alors tu as bien voyagé. » Le noir te rend au monde, plus léger d'un secret.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "answered_truth": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "Tu dis tout : la peur, le froid, la tige de fer, les flaques qui regardent. La voix écoute jusqu'au bout — et pour la première fois, tu la sens sourire. « Alors tu as bien voyagé. » Le noir te rend au monde, plus léger d'un secret.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "answered_truth": true } }, "goto": "n1_first_night" }
     },
     {
       "id": "answer_lie",
       "label": "Mentir — garder tes découvertes pour toi",
       "enableConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "cannot_lie" }],
       "test": { "stat": "wits", "difficulty": 13, "partialMargin": 3 },
-      "success": { "text": "« Rien, dis-tu. Du sable et du froid. » Le mensonge passe tes lèvres, lisse et rond comme un galet. La voix marque un temps. « Bien, dit-elle enfin. Un Éveillé qui sait garder ses trésors vivra plus vieux que les autres. »", "effects": { "stat": { "wits": 1 }, "setFlag": { "lied_to_voice": true } }, "goto": "n1_end_demo" },
-      "partial": { "text": "« Rien », dis-tu — mais ta voix accroche sur le mot. La voix sans voix n'insiste pas. Elle sait. Tu sais qu'elle sait. Vous en resterez là.", "effects": { "setFlag": { "lied_to_voice": true } }, "goto": "n1_end_demo" },
-      "failure": { "text": "Le mensonge se retourne dans ta bouche et sort à l'envers — la vérité, nue, complète, contre ta volonté. La voix a la délicatesse de ne pas commenter. Tu sors du noir les oreilles brûlantes.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_end_demo" }
+      "success": { "text": "« Rien, dis-tu. Du sable et du froid. » Le mensonge passe tes lèvres, lisse et rond comme un galet. La voix marque un temps. « Bien, dit-elle enfin. Un Éveillé qui sait garder ses trésors vivra plus vieux que les autres. »", "effects": { "stat": { "wits": 1 }, "setFlag": { "lied_to_voice": true } }, "goto": "n1_first_night" },
+      "partial": { "text": "« Rien », dis-tu — mais ta voix accroche sur le mot. La voix sans voix n'insiste pas. Elle sait. Tu sais qu'elle sait. Vous en resterez là.", "effects": { "setFlag": { "lied_to_voice": true } }, "goto": "n1_first_night" },
+      "failure": { "text": "Le mensonge se retourne dans ta bouche et sort à l'envers — la vérité, nue, complète, contre ta volonté. La voix a la délicatesse de ne pas commenter. Tu sors du noir les oreilles brûlantes.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_first_night" }
     },
     {
       "id": "answer_silence",
       "label": "Te taire, et soutenir le regard de ce qui n'a pas d'yeux",
       "test": { "stat": "resolve", "difficulty": 12, "partialMargin": 3 },
-      "success": { "text": "Le silence dure ce que durent les siècles, ici. Tu ne cèdes pas. C'est la voix qui rompt la première : « Garde donc. Ce qui n'est pas dit ne peut être pris. » Tu emportes ton silence comme un premier trophée.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "kept_silence": true } }, "goto": "n1_end_demo" },
-      "partial": { "text": "Tu tiens, tu tiens — puis un mot t'échappe, un seul : « Assez. » La voix le prend, le tourne, le range quelque part. « Ça suffira. »", "goto": "n1_end_demo" },
-      "failure": { "text": "Le silence de la voix pèse plus que le tien. Les mots finissent par sortir tout seuls, en vrac, et la voix les ramasse un à un, patiente, comme des coquillages.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_end_demo" }
+      "success": { "text": "Le silence dure ce que durent les siècles, ici. Tu ne cèdes pas. C'est la voix qui rompt la première : « Garde donc. Ce qui n'est pas dit ne peut être pris. » Tu emportes ton silence comme un premier trophée.", "effects": { "stat": { "resolve": 1 }, "setFlag": { "kept_silence": true } }, "goto": "n1_first_night" },
+      "partial": { "text": "Tu tiens, tu tiens — puis un mot t'échappe, un seul : « Assez. » La voix le prend, le tourne, le range quelque part. « Ça suffira. »", "goto": "n1_first_night" },
+      "failure": { "text": "Le silence de la voix pèse plus que le tien. Les mots finissent par sortir tout seuls, en vrac, et la voix les ramasse un à un, patiente, comme des coquillages.", "effects": { "stat": { "resolve": -1 } }, "goto": "n1_first_night" }
     },
     {
       "id": "aspect_shadow_answer",
       "label": "Laisser ton ombre répondre à ta place",
       "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "shadow" }],
-      "outcome": { "text": "À tes pieds, ton ombre se redresse à demi — et parle. Pas avec des mots : avec des formes, des découpes de nuit que la voix semble lire couramment. Quand c'est fini, ton ombre se recouche, et tu jurerais qu'elle est plus dense qu'avant. « Curieux arrangement, dit la voix. Prenez soin l'un de l'autre. »", "effects": { "setFlag": { "shadow_spoke": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "À tes pieds, ton ombre se redresse à demi — et parle. Pas avec des mots : avec des formes, des découpes de nuit que la voix semble lire couramment. Quand c'est fini, ton ombre se recouche, et tu jurerais qu'elle est plus dense qu'avant. « Curieux arrangement, dit la voix. Prenez soin l'un de l'autre. »", "effects": { "setFlag": { "shadow_spoke": true } }, "goto": "n1_first_night" }
     },
     {
       "id": "aspect_mirror_answer",
       "label": "Tendre ton reflet à la voix, qu'elle y lise elle-même",
       "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "mirror" }],
-      "outcome": { "text": "Tu lèves les mains en coupe, et dans leur creux, l'air se polit comme un miroir. La voix s'y penche — tu la sens s'y pencher — et y regarde longtemps ton Rivage à toi. « Voilà qui est plus honnête que la vérité », dit-elle enfin.", "effects": { "setFlag": { "mirror_shown": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "Tu lèves les mains en coupe, et dans leur creux, l'air se polit comme un miroir. La voix s'y penche — tu la sens s'y pencher — et y regarde longtemps ton Rivage à toi. « Voilà qui est plus honnête que la vérité », dit-elle enfin.", "effects": { "setFlag": { "mirror_shown": true } }, "goto": "n1_first_night" }
     },
     {
       "id": "aspect_ash_answer",
       "label": "Ouvrir la main : la cendre grise y dessine ta réponse",
       "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "ash" }],
-      "outcome": { "text": "De ta paume ouverte s'élève une cendre fine, tiède, qui dessine dans le noir la grève entière — galets, flaques, tour, arche — puis retombe en pluie douce. « Tout finit ainsi, dit la voix. Peu savent le dire aussi joliment. »", "effects": { "setFlag": { "ash_drew": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "De ta paume ouverte s'élève une cendre fine, tiède, qui dessine dans le noir la grève entière — galets, flaques, tour, arche — puis retombe en pluie douce. « Tout finit ainsi, dit la voix. Peu savent le dire aussi joliment. »", "effects": { "setFlag": { "ash_drew": true } }, "goto": "n1_first_night" }
     },
     {
       "id": "aspect_thorn_answer",
       "label": "Presser ton pouce contre une épine qui n'existait pas hier",
       "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "thorn" }],
-      "outcome": { "text": "Une goutte de ton sang tombe dans le noir — et y prend racine. Quelque chose y pousse en une seconde : une tige, une fleur sombre, un fruit que la voix cueille avec ce qui lui sert de main. « Une réponse vivante. Il y a longtemps qu'on ne m'en avait pas offert. »", "effects": { "setFlag": { "thorn_bloomed": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "Une goutte de ton sang tombe dans le noir — et y prend racine. Quelque chose y pousse en une seconde : une tige, une fleur sombre, un fruit que la voix cueille avec ce qui lui sert de main. « Une réponse vivante. Il y a longtemps qu'on ne m'en avait pas offert. »", "effects": { "setFlag": { "thorn_bloomed": true } }, "goto": "n1_first_night" }
     },
     {
       "id": "aspect_lantern_answer",
       "label": "Lever ta paume et laisser ta lueur parler",
       "showConditions": [{ "kind": "aspect", "key": "id", "op": "==", "value": "lantern" }],
-      "outcome": { "text": "La lueur au creux de ta main s'élève, minuscule dans l'immense noir, et se met à battre — retraçant, pulsation par pulsation, chaque peur traversée et chaque pas quand même fait. « Une lumière qui se souvient, dit la voix. Rare. Ne la laisse jamais s'éteindre par paresse. »", "effects": { "setFlag": { "lantern_testified": true } }, "goto": "n1_end_demo" }
+      "outcome": { "text": "La lueur au creux de ta main s'élève, minuscule dans l'immense noir, et se met à battre — retraçant, pulsation par pulsation, chaque peur traversée et chaque pas quand même fait. « Une lumière qui se souvient, dit la voix. Rare. Ne la laisse jamais s'éteindre par paresse. »", "effects": { "setFlag": { "lantern_testified": true } }, "goto": "n1_first_night" }
     }
   ]
 }

@@ -58,6 +58,7 @@ export interface Character {
   stats: Stats;
   fragments: number;        // total gagné (statistique)
   soulCoreSaturation: number; // 0..1000
+  aspectMastery: number;    // 0..100, jauge SÉPARÉE de la saturation (§5)
   memories: Memory[];
   flags: Record<string, boolean | number | string>;
 }
@@ -74,7 +75,11 @@ export interface Condition {
 export interface Effect {
   stat?: Partial<Stats>;
   setFlag?: Record<string, boolean | number | string>;
-  addFragments?: number;
+  addFragments?: number; // don brut (rare) — préférer killCreature
+  /** Mise à mort d'une Nightmare Creature : les Fragments ne sont accordés
+   *  que si son rang est ÉGAL OU SUPÉRIEUR au rang d'âme du personnage. */
+  killCreature?: { rank: CreatureRank; fragments: number };
+  aspectMastery?: number; // progression de la jauge de maîtrise (0..100)
   addMemory?: Memory;
   unlockAbility?: string;
   rankUp?: boolean;

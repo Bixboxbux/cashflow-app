@@ -10,8 +10,44 @@ const STAT_LABELS: Record<string, string> = {
   resolve: 'Volonté',
 };
 
+const MEMORY_TIERS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+
+function Gauge({
+  label,
+  value,
+  max,
+  display,
+}: {
+  label: string;
+  value: number;
+  max: number;
+  display: string;
+}) {
+  return (
+    <div>
+      <div className="flex justify-between text-[0.7rem] uppercase tracking-wide text-muted">
+        <span>{label}</span>
+        <span>{display}</span>
+      </div>
+      <div
+        role="progressbar"
+        aria-valuenow={value}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-label={label}
+        className="mt-1 h-2 w-full overflow-hidden rounded-full bg-surface-raised"
+      >
+        <div
+          className="h-full rounded-full bg-accent transition-[width]"
+          style={{ width: `${(value / max) * 100}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export function Hud({ character }: { character: Character }) {
-  const saturationPct = (character.soulCoreSaturation / SOUL_CORE_CAPACITY) * 100;
+  const awakened = Boolean(character.flags.awakened);
 
   return (
     <section
@@ -40,33 +76,80 @@ export function Hud({ character }: { character: Character }) {
         ))}
       </dl>
 
-      <div className="mt-2">
-        <div className="flex justify-between text-[0.7rem] uppercase tracking-wide text-muted">
-          <span>Saturation du noyau</span>
-          <span>
-            {character.soulCoreSaturation}/{SOUL_CORE_CAPACITY}
-          </span>
-        </div>
-        <div
-          role="progressbar"
-          aria-valuenow={character.soulCoreSaturation}
-          aria-valuemin={0}
-          aria-valuemax={SOUL_CORE_CAPACITY}
-          aria-label="Saturation du noyau d'âme"
-          className="mt-1 h-2 w-full overflow-hidden rounded-full bg-surface-raised"
-        >
-          <div
-            className="h-full rounded-full bg-accent transition-[width]"
-            style={{ width: `${saturationPct}%` }}
+      <div className="mt-2 flex flex-col gap-2">
+        <Gauge
+          label="Saturation du noyau"
+          value={character.soulCoreSaturation}
+          max={SOUL_CORE_CAPACITY}
+          display={`${character.soulCoreSaturation}/${SOUL_CORE_CAPACITY}`}
+        />
+        {awakened && (
+          <Gauge
+            label="Maîtrise de l'Aspect"
+            value={character.aspectMastery}
+            max={100}
+            display={`${character.aspectMastery}/100`}
           />
-        </div>
+        )}
       </div>
 
-      <p className="mt-2 text-[0.8rem] text-muted">
-        Aspect : <span className="text-accent">{character.aspect.name}</span>
-        <span aria-hidden="true"> · </span>
-        Flaw : <span className="text-danger">{character.flaw.name}</span>
-      </p>
+      {awakened ? (
+        <details className="mt-2 group">
+          <summary className="cursor-pointer list-none text-[0.8rem] text-muted [&::-webkit-details-marker]:hidden">
+            <span aria-hidden="true" className="mr-1 inline-block transition-transform group-open:rotate-90">
+              ▸
+            </span>
+            Aspect : <span className="text-accent">{character.aspect.name}</span>
+            <span aria-hidden="true"> · </span>
+            Flaw : <span className="text-danger">{character.flaw.name}</span>
+          </summary>
+          <div className="mt-2 flex flex-col gap-2 rounded bg-surface-raised px-3 py-2 text-[0.8rem]">
+            <p className="italic text-muted">{character.aspect.descriptor}</p>
+            {character.aspect.unlockedAbilities.length > 0 && (
+              <div>
+                <p className="text-[0.7rem] uppercase tracking-wide text-muted">
+                  Aspect Abilities
+                </p>
+                <ul className="mt-1 flex flex-col gap-1">
+                  {character.aspect.unlockedAbilities.map((ability) => (
+                    <li key={ability} className="text-foreground">
+                      ✦ {ability}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p className="text-muted">
+              <span className="text-danger">{character.flaw.name}</span> —{' '}
+              {character.flaw.description}
+            </p>
+            {character.memories.length > 0 && (
+              <div>
+                <p className="text-[0.7rem] uppercase tracking-wide text-muted">
+                  Memories
+                </p>
+                <ul className="mt-1 flex flex-col gap-1">
+                  {character.memories.map((memory) => (
+                    <li key={memory.id} className="text-foreground">
+                      ◆ {memory.name}{' '}
+                      <span className="text-muted">
+                        ({memory.type} · Tier {MEMORY_TIERS[memory.tier - 1] ?? memory.tier})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
+      ) : (
+        <p className="mt-2 text-[0.8rem] text-muted">
+          Aspect : <span className="text-accent">—</span>
+          <span aria-hidden="true"> · </span>
+          Flaw : <span className="text-danger">—</span>
+          <span className="ml-1 italic">(l&apos;Éveil te les révélera)</span>
+        </p>
+      )}
     </section>
   );
 }

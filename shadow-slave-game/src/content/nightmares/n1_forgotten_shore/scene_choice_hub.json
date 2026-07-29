@@ -10,8 +10,8 @@
       "showConditions": [{ "kind": "flaw", "key": "id", "op": "!=", "value": "cannot_kill" }],
       "enableConditions": [{ "kind": "flag", "key": "has_improvised_weapon", "op": "==", "value": true }],
       "test": { "stat": "vigor", "difficulty": 13, "partialMargin": 3 },
-      "success": { "text": "Tu suis son circuit, tu attends l'angle mort, tu frappes. Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.", "effects": { "addFragments": 5, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
-      "partial": { "text": "Tu frappes trop tôt. La chose se débat, vous roulez dans les flaques — elle finit immobile, mais ton épaule hurle.", "effects": { "addFragments": 5, "stat": { "vigor": -1 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
+      "success": { "text": "Tu suis son circuit, tu attends l'angle mort, tu frappes. Le fer traverse la nuque de la chose, qui s'affaisse sans un cri. Une chaleur étrange remonte le long de ton bras — un éclat d'essence, ton premier.", "effects": { "killCreature": { "rank": "Dormant", "fragments": 5 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
+      "partial": { "text": "Tu frappes trop tôt. La chose se débat, vous roulez dans les flaques — elle finit immobile, mais ton épaule hurle.", "effects": { "killCreature": { "rank": "Dormant", "fragments": 5 }, "stat": { "vigor": -1 }, "setFlag": { "killed_scavenger": true } }, "goto": "n1_hunt_aftermath" },
       "failure": { "text": "Le fer glisse sur sa carapace. La chose se retourne, plus vive que sa lenteur ne le laissait croire.", "effects": { "setFlag": { "scavenger_alert": 2 } }, "goto": "n1_flee_or_fight" }
     },
     {
