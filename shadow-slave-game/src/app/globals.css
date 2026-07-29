@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+ * Palette "Cauchemar" — voir §7 du cahier des charges.
+ * Fond gris très foncé (pas de noir pur), texte blanc cassé,
+ * accent froid violet sourd. Contrastes WCAG AA vérifiés :
+ *  - #E0E0E0 sur #121212 ≈ 13.9:1 (texte normal, ≥ 4.5:1 OK)
+ *  - #A8A8C8 sur #121212 ≈ 7.5:1  (texte secondaire OK)
+ *  - #9D9DE8 sur #121212 ≈ 6.5:1  (accent OK)
+ */
+:root {
+  --background: #121212;
+  --surface: #1b1b21;
+  --surface-raised: #232330;
+  --foreground: #e0e0e0;
+  --muted: #a8a8c8;
+  --accent: #9d9de8;
+  --accent-deep: #3c3c6e;
+  --danger: #e8a09d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-prose: Georgia, "Times New Roman", serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Corps ≥ 18px sur mobile, cf. §7 */
+  font-size: clamp(18px, 1rem + 0.5vw, 20px);
+  line-height: 1.6;
+}
+
+/* Prose narrative : serif, largeur de lecture limitée (~65ch) */
+.prose-scene {
+  font-family: var(--font-prose);
+  max-width: 65ch;
+  line-height: 1.65;
+}
+
+/* Animations minimales, respect de prefers-reduced-motion (§7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
