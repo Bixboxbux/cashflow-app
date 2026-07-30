@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * Palette : une descente dans la suie, la braise, la cire et le fer rouillé.
+ * Pas de noir pur, pas d'accent néon.
+ */
+@theme {
+  --color-suie: #14110e;
+  --color-cendre: #2a2622;
+  --color-cendre-clair: #3a3530;
+  --color-os: #d9cfc0;
+  --color-os-terne: #8e8478;
+  --color-cire: #c9a227;
+  --color-rouille: #7a4a32;
+  --color-sang: #6b2229;
+  /* Le sang séché sert de fond et de bordure ; sur la suie il manque de
+     contraste pour du texte, d'où cette variante éclaircie. */
+  --color-sang-clair: #c2626a;
+
+  --font-titre: var(--police-titre), Georgia, "Times New Roman", serif;
+  --font-corps: var(--police-corps), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--police-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  background-color: var(--color-suie);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-suie);
+  color: var(--color-os);
+  font-family: var(--font-corps);
+  /* Portrait d'abord : rien ne doit déborder latéralement. */
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre);
+  font-weight: 600;
+}
+
+/* Focus clavier toujours visible. */
+:focus-visible {
+  outline: 2px solid var(--color-cire);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Grain de suie très léger, pour éviter l'aplat numérique. */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.05;
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(217, 207, 192, 0.5) 0.5px,
+      transparent 0.6px
+    ),
+    radial-gradient(circle at 70% 65%, rgba(217, 207, 192, 0.4) 0.5px, transparent 0.6px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+@keyframes apparition-ligne {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ligne-journal {
+  animation: apparition-ligne 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ligne-journal {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
